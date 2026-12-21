@@ -1,0 +1,40 @@
+{
+  "month": "2026-10",
+  "headline": "Mes base estable en Instagram y Facebook, con fuerte peso de seguidores propios y guías de proceso",
+  "executive_summary": [
+    {
+      "title": "Instagram enfocado en comunidad actual",
+      "text": "Octubre registró 10.006 visualizaciones (72,9% provenientes de seguidores actuales), 2.257 personas alcanzadas, 211 interacciones y +34 seguidores netos (+62 altas / -28 bajas) a partir de 7 publicaciones propias (5 de feed y 2 Reels)."
+    },
+    {
+      "title": "Reels propios con buen engagement pero alcance acotado",
+      "text": "Los 2 Reels propios publicados («40-40 Clear TOP» y «Tip del Profe Medina») promediaron un sólido 7,87% de engagement, aunque con un alcance moderado (520 y 357 personas), dejando espacio para escalar descubrimiento en meses posteriores."
+    },
+    {
+      "title": "Facebook como canal de volumen estable",
+      "text": "La página de Facebook aportó 12.897 visualizaciones, 261 de alcance diario promedio y 440 interacciones (217 reacciones), cerrando en 37.255 seguidores (-7 netos)."
+    }
+  ],
+  "platform_highlights": {
+    "instagram": [
+      "Top publicación del mes: «3 pasos clave de limpieza y sellado» (16 oct) con 1.255 vistas y 764 cuentas alcanzadas, seguido muy de cerca por «Transparente Rápido 40-10» (1.204 vistas).",
+      "Mejor engagement del mes: Reel «Tip del Profe Medina» (30 oct) con 8,68%, seguido por el carrusel temático de Halloween «3 monstruos en tu cabina» (7,48% y 5 guardados)."
+    ],
+    "facebook": [
+      "Arranque fuerte de mes el 1 y 2 de octubre (1.237 y 813 vistas diarias) y 262 visitas totales a la página.",
+      "Para octubre no se cargaron CSVs de Metricool (solo datos oficiales de Meta Graph API)."
+    ]
+  },
+  "strategic_steps": [
+    {
+      "priority": "Alta",
+      "title": "Ampliar alcance hacia No Seguidores",
+      "action": "Con solo 27% de visualizaciones en no seguidores durante octubre, potenciar Reels colaborativos y contenido compartido de talleres reales para acelerar el descubrimiento orgánico."
+    },
+    {
+      "priority": "Media",
+      "title": "Mantener guías paso a paso y prevención de defectos",
+      "action": "Los contenidos de proceso («3 pasos de limpieza» y «3 monstruos en cabina») lideraron alcance y guardados; sostener esta línea editorial orientada a evitar retrabajos."
+    }
+  ]
+}

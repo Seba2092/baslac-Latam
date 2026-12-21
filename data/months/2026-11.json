@@ -1,0 +1,1884 @@
+{
+  "month": "2026-11",
+  "start_date": "2026-11-01",
+  "end_date": "2026-11-30",
+  "fetched_at": "2026-12-21T21:50:18.951091+00:00",
+  "client": "baslac Latam",
+  "instagram": {
+    "account": {
+      "id": "17841444384826098",
+      "username": "baslac.latinoamerica",
+      "name": "baslac Latinoamerica - Repintura Automotriz",
+      "followers_snapshot_live": 4973,
+      "follows_count": 163,
+      "media_count_total": 537
+    },
+    "summary": {
+      "views": 86594,
+      "reach": 2447,
+      "accounts_engaged": 4340,
+      "total_interactions": 5029,
+      "likes": 3799,
+      "comments": 69,
+      "shares": 482,
+      "saves": 703,
+      "profile_views": 649,
+      "profile_links_taps": 0,
+      "new_followers": 480,
+      "unfollows": 35,
+      "net_followers": 445,
+      "posts_count": 5,
+      "reels_count": 0,
+      "engagement_rate_posts": 5.6,
+      "engagement_rate_reels": null,
+      "avg_daily_reach": 161.0
+    },
+    "breakdowns": {
+      "views_by_type": {
+        "AD": 1,
+        "POST": 4023,
+        "REEL": 73410,
+        "CAROUSEL_CONTAINER": 3567,
+        "STORY": 5593
+      },
+      "views_by_follow": {
+        "FOLLOWER": 13118,
+        "NON_FOLLOWER": 73474,
+        "UNKNOWN": 2
+      },
+      "reach_by_type": {
+        "AD": 1,
+        "POST": 1619,
+        "CAROUSEL_CONTAINER": 720,
+        "STORY": 1066,
+        "REEL": 245
+      },
+      "reach_by_follow": {
+        "NON_FOLLOWER": 1355,
+        "FOLLOWER": 1150
+      },
+      "interactions_by_type": {
+        "STORY": 88,
+        "POST": 169,
+        "REEL": 4772
+      }
+    },
+    "daily_reach": [
+      {
+        "date": "2026-11-01",
+        "value": 33
+      },
+      {
+        "date": "2026-11-02",
+        "value": 33
+      },
+      {
+        "date": "2026-11-03",
+        "value": 18
+      },
+      {
+        "date": "2026-11-04",
+        "value": 34
+      },
+      {
+        "date": "2026-11-05",
+        "value": 153
+      },
+      {
+        "date": "2026-11-06",
+        "value": 381
+      },
+      {
+        "date": "2026-11-07",
+        "value": 10
+      },
+      {
+        "date": "2026-11-08",
+        "value": 9
+      },
+      {
+        "date": "2026-11-09",
+        "value": 17
+      },
+      {
+        "date": "2026-11-10",
+        "value": 196
+      },
+      {
+        "date": "2026-11-11",
+        "value": 129
+      },
+      {
+        "date": "2026-11-12",
+        "value": 205
+      },
+      {
+        "date": "2026-11-13",
+        "value": 213
+      },
+      {
+        "date": "2026-11-14",
+        "value": 153
+      },
+      {
+        "date": "2026-11-15",
+        "value": 51
+      },
+      {
+        "date": "2026-11-16",
+        "value": 27
+      },
+      {
+        "date": "2026-11-17",
+        "value": 21
+      },
+      {
+        "date": "2026-11-18",
+        "value": 207
+      },
+      {
+        "date": "2026-11-19",
+        "value": 78
+      },
+      {
+        "date": "2026-11-20",
+        "value": 733
+      },
+      {
+        "date": "2026-11-21",
+        "value": 301
+      },
+      {
+        "date": "2026-11-22",
+        "value": 60
+      },
+      {
+        "date": "2026-11-23",
+        "value": 138
+      },
+      {
+        "date": "2026-11-24",
+        "value": 87
+      },
+      {
+        "date": "2026-11-25",
+        "value": 66
+      },
+      {
+        "date": "2026-11-26",
+        "value": 50
+      },
+      {
+        "date": "2026-11-27",
+        "value": 262
+      },
+      {
+        "date": "2026-11-28",
+        "value": 609
+      },
+      {
+        "date": "2026-11-29",
+        "value": 420
+      },
+      {
+        "date": "2026-11-30",
+        "value": 136
+      }
+    ],
+    "daily_followers": [],
+    "daily_followers_note": "(#100) (follower_count) metric only supports querying data for the last 30 days excluding the current day",
+    "demographics": {
+      "gender": [
+        {
+          "label": "M",
+          "value": 4058
+        },
+        {
+          "label": "U",
+          "value": 576
+        },
+        {
+          "label": "F",
+          "value": 293
+        }
+      ],
+      "age": [
+        {
+          "label": "35-44",
+          "value": 1653
+        },
+        {
+          "label": "25-34",
+          "value": 1394
+        },
+        {
+          "label": "45-54",
+          "value": 909
+        },
+        {
+          "label": "55-64",
+          "value": 516
+        },
+        {
+          "label": "65+",
+          "value": 239
+        },
+        {
+          "label": "18-24",
+          "value": 208
+        },
+        {
+          "label": "13-17",
+          "value": 8
+        }
+      ],
+      "country": [
+        {
+          "label": "AR",
+          "value": 1296
+        },
+        {
+          "label": "CO",
+          "value": 982
+        },
+        {
+          "label": "VE",
+          "value": 964
+        },
+        {
+          "label": "CL",
+          "value": 617
+        },
+        {
+          "label": "PE",
+          "value": 254
+        },
+        {
+          "label": "BR",
+          "value": 155
+        },
+        {
+          "label": "MX",
+          "value": 111
+        },
+        {
+          "label": "US",
+          "value": 99
+        },
+        {
+          "label": "ES",
+          "value": 76
+        },
+        {
+          "label": "UY",
+          "value": 72
+        },
+        {
+          "label": "IR",
+          "value": 34
+        },
+        {
+          "label": "EC",
+          "value": 24
+        },
+        {
+          "label": "CN",
+          "value": 15
+        },
+        {
+          "label": "PT",
+          "value": 14
+        },
+        {
+          "label": "DE",
+          "value": 13
+        },
+        {
+          "label": "PY",
+          "value": 11
+        },
+        {
+          "label": "CR",
+          "value": 9
+        },
+        {
+          "label": "SA",
+          "value": 8
+        },
+        {
+          "label": "GT",
+          "value": 8
+        },
+        {
+          "label": "PA",
+          "value": 8
+        },
+        {
+          "label": "JP",
+          "value": 7
+        },
+        {
+          "label": "BO",
+          "value": 7
+        },
+        {
+          "label": "GB",
+          "value": 7
+        },
+        {
+          "label": "IN",
+          "value": 7
+        },
+        {
+          "label": "IT",
+          "value": 7
+        },
+        {
+          "label": "TR",
+          "value": 7
+        },
+        {
+          "label": "ZA",
+          "value": 6
+        },
+        {
+          "label": "DO",
+          "value": 5
+        },
+        {
+          "label": "FR",
+          "value": 5
+        },
+        {
+          "label": "CA",
+          "value": 5
+        },
+        {
+          "label": "AU",
+          "value": 5
+        },
+        {
+          "label": "HN",
+          "value": 4
+        },
+        {
+          "label": "SV",
+          "value": 4
+        },
+        {
+          "label": "AE",
+          "value": 4
+        },
+        {
+          "label": "KZ",
+          "value": 4
+        },
+        {
+          "label": "PR",
+          "value": 3
+        },
+        {
+          "label": "RU",
+          "value": 3
+        },
+        {
+          "label": "IQ",
+          "value": 3
+        },
+        {
+          "label": "GR",
+          "value": 3
+        },
+        {
+          "label": "AM",
+          "value": 3
+        },
+        {
+          "label": "CU",
+          "value": 3
+        },
+        {
+          "label": "CW",
+          "value": 3
+        },
+        {
+          "label": "NG",
+          "value": 3
+        },
+        {
+          "label": "NL",
+          "value": 3
+        },
+        {
+          "label": "CH",
+          "value": 2
+        }
+      ],
+      "city": [
+        {
+          "label": "Santiago, Santiago Metropolitan Region",
+          "value": 322
+        },
+        {
+          "label": "Bogotá, Distrito Especial",
+          "value": 200
+        },
+        {
+          "label": "Medellín, Antioquia",
+          "value": 200
+        },
+        {
+          "label": "Lima, Lima Region",
+          "value": 153
+        },
+        {
+          "label": "Caracas, Capital District",
+          "value": 146
+        },
+        {
+          "label": "Barquisimeto, Lara",
+          "value": 67
+        },
+        {
+          "label": "Maracaibo, Zulia",
+          "value": 65
+        },
+        {
+          "label": "Córdoba, Córdoba",
+          "value": 47
+        },
+        {
+          "label": "Santiago de Cali, Valle del Cauca",
+          "value": 45
+        },
+        {
+          "label": "Buenos Aires, Ciudad Autónoma de Buenos Aires",
+          "value": 45
+        },
+        {
+          "label": "Valencia, Carabobo",
+          "value": 44
+        },
+        {
+          "label": "Ciudad Guayana, Bolívar (state)",
+          "value": 36
+        },
+        {
+          "label": "San Cristóbal, Táchira",
+          "value": 33
+        },
+        {
+          "label": "Barranquilla, Atlantico",
+          "value": 33
+        },
+        {
+          "label": "Maracay, Aragua",
+          "value": 26
+        },
+        {
+          "label": "Rosario, Santa Fe",
+          "value": 26
+        },
+        {
+          "label": "Montevideo, Montevideo Department",
+          "value": 24
+        },
+        {
+          "label": "San Francisco, Zulia",
+          "value": 22
+        },
+        {
+          "label": "Mar del Plata, Buenos Aires",
+          "value": 21
+        },
+        {
+          "label": "Bello, Antioquia",
+          "value": 21
+        },
+        {
+          "label": "Mexico City, Distrito Federal",
+          "value": 20
+        },
+        {
+          "label": "Mérida, Mérida",
+          "value": 20
+        },
+        {
+          "label": "Bucaramanga, Santander",
+          "value": 19
+        },
+        {
+          "label": "Envigado, Antioquia",
+          "value": 19
+        },
+        {
+          "label": "Cartagena, Bolivar",
+          "value": 19
+        },
+        {
+          "label": "Maturín, Monagas",
+          "value": 17
+        },
+        {
+          "label": "Neuquén, Neuquén",
+          "value": 15
+        },
+        {
+          "label": "Barinas, Barinas",
+          "value": 15
+        },
+        {
+          "label": "Corrientes, Corrientes",
+          "value": 15
+        },
+        {
+          "label": "Itagüí, Antioquia",
+          "value": 15
+        },
+        {
+          "label": "São Paulo, São Paulo (state)",
+          "value": 14
+        },
+        {
+          "label": "La Serena, Coquimbo Region",
+          "value": 14
+        },
+        {
+          "label": "Araure, Portuguesa",
+          "value": 14
+        },
+        {
+          "label": "Coquimbo, Coquimbo Region",
+          "value": 14
+        },
+        {
+          "label": "Coro, Falcón",
+          "value": 14
+        },
+        {
+          "label": "Barcelona, Anzoátegui",
+          "value": 13
+        },
+        {
+          "label": "Guatire, Miranda (state)",
+          "value": 13
+        },
+        {
+          "label": "Manizales, Caldas",
+          "value": 13
+        },
+        {
+          "label": "Los Ángeles, Bío Bío Region",
+          "value": 13
+        },
+        {
+          "label": "Sabaneta, Antioquia",
+          "value": 13
+        },
+        {
+          "label": "Temuco, Araucanía Region",
+          "value": 12
+        },
+        {
+          "label": "Guarenas, Miranda (state)",
+          "value": 12
+        },
+        {
+          "label": "Presidencia Roque Sáenz Peña, Chaco",
+          "value": 12
+        },
+        {
+          "label": "Valledupar, Cesar",
+          "value": 12
+        },
+        {
+          "label": "Santa Rosa, La Pampa",
+          "value": 12
+        }
+      ]
+    },
+    "posts": [
+      {
+        "id": "18078474578477608",
+        "date": "2026-11-20",
+        "timestamp": "2026-11-20T20:27:40+0000",
+        "media_type": "IMAGE",
+        "product_type": "FEED",
+        "username": "baslac.latinoamerica",
+        "caption": "🎮 Misión Repintado desbloqueada. En el taller baslac, el equipo le da un nuevo color a este coupé. 🎨\n\nSi llegara a tu taller, ¿de qué color lo pintarías?\n\n#baslac #RepintadoAutomotriz #MisiónRepintado",
+        "permalink": "https://www.instagram.com/p/Df-g0Xtn41V/",
+        "thumb": "assets/thumbs/2026-11/ig_18078474578477608.jpg",
+        "views": 2426,
+        "reach": 1358,
+        "likes": 59,
+        "comments": 0,
+        "saves": 4,
+        "shares": 7,
+        "interactions": 75,
+        "engagement_rate": 5.52
+      },
+      {
+        "id": "17915831610472941",
+        "date": "2026-11-10",
+        "timestamp": "2026-11-10T22:04:06+0000",
+        "media_type": "CAROUSEL_ALBUM",
+        "product_type": "FEED",
+        "username": "baslac.latinoamerica",
+        "caption": "🔧🎨 ¡Cada trabajo tiene su transparente ideal!\nTe damos una mano para elegir el de baslac según lo que necesites 👇\n\n⚡ 40-10 Clear Rápido: ideal para piezas sueltas y hasta 2 o 3 paneles verticales.\n🛠️ 40-21 Clear Premixed: el comodín que te simplifica el trabajo. Mezcla directa 5:1 con catalizador 50-L21, sin diluyente.\n✨ 40-22 Clear Universal y 40-40 Clear TOP: resistencia al descuelgue, robustez para el día a día y brillo premium para los acabados más exigentes.\n\n💪 Elige el transparente indicado y dale a cada trabajo el acabado que se merece.",
+        "permalink": "https://www.instagram.com/p/Dfk76FRD3JR/",
+        "thumb": "assets/thumbs/2026-11/ig_17915831610472941.jpg",
+        "views": 1075,
+        "reach": 438,
+        "likes": 32,
+        "comments": 0,
+        "saves": 8,
+        "shares": 2,
+        "interactions": 47,
+        "engagement_rate": 10.73
+      },
+      {
+        "id": "18078748589743789",
+        "date": "2026-11-12",
+        "timestamp": "2026-11-12T21:31:43+0000",
+        "media_type": "CAROUSEL_ALBUM",
+        "product_type": "FEED",
+        "username": "baslac.latinoamerica",
+        "caption": "🔧🎨 Más barniz no significa mejor acabado.\nCon baslac 40-10 Clear Rápido y 40-22 Clear Universal, respetar el espesor ideal en 2 manos hace la diferencia👌\n\n⚠️ Excederte puede retrasar el curado en profundidad, reducir la resistencia al descuelgue y perjudicar el brillo final.\n\n💡 Sigue la ficha técnica: cuidas tu bolsillo, evitas retrabajos y reduces el riesgo de garantías.\nCon baslac cada aplicación te rinde 💪",
+        "permalink": "https://www.instagram.com/p/DfqBwwilcn9/",
+        "thumb": "assets/thumbs/2026-11/ig_18078748589743789.jpg",
+        "views": 995,
+        "reach": 414,
+        "likes": 11,
+        "comments": 0,
+        "saves": 0,
+        "shares": 4,
+        "interactions": 18,
+        "engagement_rate": 4.35
+      },
+      {
+        "id": "18129314758918091",
+        "date": "2026-11-27",
+        "timestamp": "2026-11-27T22:02:29+0000",
+        "media_type": "IMAGE",
+        "product_type": "FEED",
+        "username": "baslac.latinoamerica",
+        "caption": "🎨 ¿Sabías que la calibración de la pistola hace la diferencia?\n\n👎 Poca presión: gota gruesa y riesgo de piel de naranja.\n💨 Demasiada presión: nube seca y alteración de la orientación de los aluminios en bases metalizadas.\nPara las Series 35 y 30 de baslac: la boquilla y la presión correctas son clave para lograr una aplicación uniforme y un acabado parejo 👌\n\n💡 Calibrar con precisión para no repetir piezas #HaceSentido 🚗✨",
+        "permalink": "https://www.instagram.com/p/DgQtPAWlT1o/",
+        "thumb": "assets/thumbs/2026-11/ig_18129314758918091.jpg",
+        "views": 968,
+        "reach": 627,
+        "likes": 12,
+        "comments": 0,
+        "saves": 3,
+        "shares": 2,
+        "interactions": 19,
+        "engagement_rate": 3.03
+      },
+      {
+        "id": "18037238003674709",
+        "date": "2026-11-23",
+        "timestamp": "2026-11-23T15:05:52+0000",
+        "media_type": "CAROUSEL_ALBUM",
+        "product_type": "FEED",
+        "username": "baslac.latinoamerica",
+        "caption": "🚗 ¿Por qué el ligante 35-M00 es clave en la Serie 35 de baslac?\n\nNo es solo una cuestión de mezcla, ayuda a ajustar la viscosidad, mejora la aplicación y favorece la correcta orientación de los pigmentos, especialmente en colores metalizados y perlados ✨\n¿El resultado? Una capa bicapa más uniforme y un acabado homogéneo, con un curado adecuado.\n\n💡 Respeta los porcentajes indicados en la ficha técnica y consigue el mejor resultado en cada repintado.",
+        "permalink": "https://www.instagram.com/p/DgFqWKkFdZj/",
+        "thumb": "assets/thumbs/2026-11/ig_18037238003674709.jpg",
+        "views": 615,
+        "reach": 237,
+        "likes": 9,
+        "comments": 0,
+        "saves": 1,
+        "shares": 1,
+        "interactions": 13,
+        "engagement_rate": 5.49
+      }
+    ]
+  },
+  "facebook": {
+    "page": {
+      "id": "1014428238767901",
+      "name": "baslac",
+      "username": "baslaclatam",
+      "global_brand_page_name": "baslac (PE, CO, MX, ...)",
+      "global_followers_live": 52270
+    },
+    "summary": {
+      "followers_start": 37255,
+      "followers_end": 37243,
+      "followers_net": -12,
+      "new_followers": 32,
+      "unfollows": 44,
+      "views": 15015,
+      "daily_reach_sum": 9801,
+      "avg_daily_reach": 326.7,
+      "engagements": 499,
+      "page_views": 250,
+      "reactions": 164,
+      "reactions_by_type": {
+        "like": 159,
+        "love": 4,
+        "haha": 1
+      }
+    },
+    "daily": [
+      {
+        "date": "2026-11-01",
+        "views": 180,
+        "reach": 109,
+        "engagements": 12,
+        "page_views": 6,
+        "followers": 37255,
+        "new_followers": 1,
+        "unfollows": 2,
+        "reactions": 4
+      },
+      {
+        "date": "2026-11-02",
+        "views": 87,
+        "reach": 64,
+        "engagements": 3,
+        "page_views": 4,
+        "followers": 37252,
+        "new_followers": 0,
+        "unfollows": 2,
+        "reactions": 1
+      },
+      {
+        "date": "2026-11-03",
+        "views": 67,
+        "reach": 44,
+        "engagements": 2,
+        "page_views": 0,
+        "followers": 37251,
+        "new_followers": 0,
+        "unfollows": 1,
+        "reactions": 1
+      },
+      {
+        "date": "2026-11-04",
+        "views": 57,
+        "reach": 30,
+        "engagements": 3,
+        "page_views": 3,
+        "followers": 37250,
+        "new_followers": 0,
+        "unfollows": 1,
+        "reactions": 2
+      },
+      {
+        "date": "2026-11-05",
+        "views": 148,
+        "reach": 55,
+        "engagements": 1,
+        "page_views": 0,
+        "followers": 37250,
+        "new_followers": 0,
+        "unfollows": 0,
+        "reactions": 1
+      },
+      {
+        "date": "2026-11-06",
+        "views": 818,
+        "reach": 165,
+        "engagements": 0,
+        "page_views": 9,
+        "followers": 37249,
+        "new_followers": 0,
+        "unfollows": 1,
+        "reactions": 0
+      },
+      {
+        "date": "2026-11-07",
+        "views": 24,
+        "reach": 14,
+        "engagements": 2,
+        "page_views": 0,
+        "followers": 37249,
+        "new_followers": 0,
+        "unfollows": 0,
+        "reactions": 1
+      },
+      {
+        "date": "2026-11-08",
+        "views": 130,
+        "reach": 16,
+        "engagements": 1,
+        "page_views": 3,
+        "followers": 37247,
+        "new_followers": 0,
+        "unfollows": 2,
+        "reactions": 0
+      },
+      {
+        "date": "2026-11-09",
+        "views": 25,
+        "reach": 16,
+        "engagements": 1,
+        "page_views": 0,
+        "followers": 37247,
+        "new_followers": 0,
+        "unfollows": 0,
+        "reactions": 1
+      },
+      {
+        "date": "2026-11-10",
+        "views": 735,
+        "reach": 398,
+        "engagements": 68,
+        "page_views": 23,
+        "followers": 37247,
+        "new_followers": 1,
+        "unfollows": 1,
+        "reactions": 19
+      },
+      {
+        "date": "2026-11-11",
+        "views": 3469,
+        "reach": 2308,
+        "engagements": 133,
+        "page_views": 50,
+        "followers": 37257,
+        "new_followers": 11,
+        "unfollows": 1,
+        "reactions": 29
+      },
+      {
+        "date": "2026-11-12",
+        "views": 1073,
+        "reach": 669,
+        "engagements": 65,
+        "page_views": 9,
+        "followers": 37259,
+        "new_followers": 2,
+        "unfollows": 0,
+        "reactions": 20
+      },
+      {
+        "date": "2026-11-13",
+        "views": 893,
+        "reach": 664,
+        "engagements": 45,
+        "page_views": 12,
+        "followers": 37262,
+        "new_followers": 4,
+        "unfollows": 1,
+        "reactions": 16
+      },
+      {
+        "date": "2026-11-14",
+        "views": 454,
+        "reach": 316,
+        "engagements": 10,
+        "page_views": 11,
+        "followers": 37262,
+        "new_followers": 1,
+        "unfollows": 1,
+        "reactions": 2
+      },
+      {
+        "date": "2026-11-15",
+        "views": 254,
+        "reach": 195,
+        "engagements": 5,
+        "page_views": 3,
+        "followers": 37261,
+        "new_followers": 1,
+        "unfollows": 2,
+        "reactions": 1
+      },
+      {
+        "date": "2026-11-16",
+        "views": 112,
+        "reach": 49,
+        "engagements": 6,
+        "page_views": 3,
+        "followers": 37261,
+        "new_followers": 0,
+        "unfollows": 0,
+        "reactions": 1
+      },
+      {
+        "date": "2026-11-17",
+        "views": 34,
+        "reach": 19,
+        "engagements": 0,
+        "page_views": 0,
+        "followers": 37259,
+        "new_followers": 0,
+        "unfollows": 2,
+        "reactions": 0
+      },
+      {
+        "date": "2026-11-18",
+        "views": 839,
+        "reach": 653,
+        "engagements": 0,
+        "page_views": 47,
+        "followers": 37258,
+        "new_followers": 0,
+        "unfollows": 1,
+        "reactions": 0
+      },
+      {
+        "date": "2026-11-19",
+        "views": 826,
+        "reach": 682,
+        "engagements": 4,
+        "page_views": 29,
+        "followers": 37257,
+        "new_followers": 3,
+        "unfollows": 4,
+        "reactions": 2
+      },
+      {
+        "date": "2026-11-20",
+        "views": 679,
+        "reach": 426,
+        "engagements": 27,
+        "page_views": 6,
+        "followers": 37249,
+        "new_followers": 2,
+        "unfollows": 10,
+        "reactions": 12
+      },
+      {
+        "date": "2026-11-21",
+        "views": 833,
+        "reach": 608,
+        "engagements": 18,
+        "page_views": 0,
+        "followers": 37247,
+        "new_followers": 2,
+        "unfollows": 4,
+        "reactions": 9
+      },
+      {
+        "date": "2026-11-22",
+        "views": 167,
+        "reach": 122,
+        "engagements": 7,
+        "page_views": 4,
+        "followers": 37248,
+        "new_followers": 1,
+        "unfollows": 0,
+        "reactions": 2
+      },
+      {
+        "date": "2026-11-23",
+        "views": 573,
+        "reach": 366,
+        "engagements": 34,
+        "page_views": 3,
+        "followers": 37247,
+        "new_followers": 1,
+        "unfollows": 2,
+        "reactions": 10
+      },
+      {
+        "date": "2026-11-24",
+        "views": 209,
+        "reach": 139,
+        "engagements": 9,
+        "page_views": 1,
+        "followers": 37246,
+        "new_followers": 0,
+        "unfollows": 1,
+        "reactions": 5
+      },
+      {
+        "date": "2026-11-25",
+        "views": 81,
+        "reach": 48,
+        "engagements": 5,
+        "page_views": 0,
+        "followers": 37242,
+        "new_followers": 0,
+        "unfollows": 4,
+        "reactions": 4
+      },
+      {
+        "date": "2026-11-26",
+        "views": 61,
+        "reach": 29,
+        "engagements": 3,
+        "page_views": 1,
+        "followers": 37242,
+        "new_followers": 1,
+        "unfollows": 1,
+        "reactions": 1
+      },
+      {
+        "date": "2026-11-27",
+        "views": 312,
+        "reach": 181,
+        "engagements": 7,
+        "page_views": 3,
+        "followers": 37242,
+        "new_followers": 0,
+        "unfollows": 0,
+        "reactions": 4
+      },
+      {
+        "date": "2026-11-28",
+        "views": 723,
+        "reach": 478,
+        "engagements": 13,
+        "page_views": 5,
+        "followers": 37242,
+        "new_followers": 0,
+        "unfollows": 0,
+        "reactions": 5
+      },
+      {
+        "date": "2026-11-29",
+        "views": 975,
+        "reach": 841,
+        "engagements": 4,
+        "page_views": 11,
+        "followers": 37243,
+        "new_followers": 1,
+        "unfollows": 0,
+        "reactions": 3
+      },
+      {
+        "date": "2026-11-30",
+        "views": 177,
+        "reach": 97,
+        "engagements": 11,
+        "page_views": 4,
+        "followers": 37243,
+        "new_followers": 0,
+        "unfollows": 0,
+        "reactions": 8
+      }
+    ],
+    "demographics": {
+      "country": [
+        {
+          "label": "PE",
+          "value": 9911
+        },
+        {
+          "label": "CO",
+          "value": 9838
+        },
+        {
+          "label": "MX",
+          "value": 8274
+        },
+        {
+          "label": "VE",
+          "value": 3537
+        },
+        {
+          "label": "CL",
+          "value": 1828
+        },
+        {
+          "label": "AR",
+          "value": 1633
+        },
+        {
+          "label": "US",
+          "value": 396
+        },
+        {
+          "label": "ES",
+          "value": 238
+        },
+        {
+          "label": "EC",
+          "value": 179
+        },
+        {
+          "label": "VN",
+          "value": 118
+        },
+        {
+          "label": "BR",
+          "value": 111
+        },
+        {
+          "label": "EG",
+          "value": 77
+        },
+        {
+          "label": "BO",
+          "value": 57
+        },
+        {
+          "label": "GT",
+          "value": 46
+        },
+        {
+          "label": "IT",
+          "value": 45
+        },
+        {
+          "label": "PT",
+          "value": 37
+        },
+        {
+          "label": "NG",
+          "value": 37
+        },
+        {
+          "label": "IQ",
+          "value": 35
+        },
+        {
+          "label": "CA",
+          "value": 34
+        },
+        {
+          "label": "CU",
+          "value": 34
+        },
+        {
+          "label": "CR",
+          "value": 32
+        },
+        {
+          "label": "TR",
+          "value": 32
+        },
+        {
+          "label": "IN",
+          "value": 30
+        },
+        {
+          "label": "JO",
+          "value": 27
+        },
+        {
+          "label": "ZA",
+          "value": 24
+        },
+        {
+          "label": "GB",
+          "value": 23
+        },
+        {
+          "label": "FR",
+          "value": 22
+        },
+        {
+          "label": "LY",
+          "value": 22
+        },
+        {
+          "label": "MA",
+          "value": 22
+        },
+        {
+          "label": "ID",
+          "value": 22
+        },
+        {
+          "label": "UY",
+          "value": 22
+        },
+        {
+          "label": "SY",
+          "value": 22
+        },
+        {
+          "label": "AU",
+          "value": 22
+        },
+        {
+          "label": "SA",
+          "value": 19
+        },
+        {
+          "label": "PL",
+          "value": 19
+        },
+        {
+          "label": "PK",
+          "value": 18
+        },
+        {
+          "label": "KH",
+          "value": 17
+        },
+        {
+          "label": "HN",
+          "value": 16
+        },
+        {
+          "label": "PY",
+          "value": 16
+        },
+        {
+          "label": "GR",
+          "value": 16
+        },
+        {
+          "label": "DZ",
+          "value": 15
+        },
+        {
+          "label": "PR",
+          "value": 13
+        },
+        {
+          "label": "BD",
+          "value": 13
+        },
+        {
+          "label": "MY",
+          "value": 13
+        },
+        {
+          "label": "RO",
+          "value": 13
+        }
+      ],
+      "city": [
+        {
+          "label": "Lima, Perú",
+          "value": 2882
+        },
+        {
+          "label": "Bogotá, Colombia",
+          "value": 1418
+        },
+        {
+          "label": "Ciudad de México, México",
+          "value": 692
+        },
+        {
+          "label": "Santiago de Chile, Chile",
+          "value": 637
+        },
+        {
+          "label": "Medellín, Colombia",
+          "value": 496
+        },
+        {
+          "label": "Cali, Colombia",
+          "value": 459
+        },
+        {
+          "label": "Caracas, Distrito Capital, Venezuela",
+          "value": 411
+        },
+        {
+          "label": "Barranquilla, Colombia",
+          "value": 365
+        },
+        {
+          "label": "Trujillo, Perú",
+          "value": 365
+        },
+        {
+          "label": "Cartagena de Indias, Colombia",
+          "value": 334
+        },
+        {
+          "label": "Chiclayo, Perú",
+          "value": 304
+        },
+        {
+          "label": "Maracaibo, Venezuela",
+          "value": 225
+        },
+        {
+          "label": "Cúcuta, Colombia",
+          "value": 217
+        },
+        {
+          "label": "Piura, Peru",
+          "value": 192
+        },
+        {
+          "label": "Puebla de Zaragoza, México",
+          "value": 190
+        },
+        {
+          "label": "Chimbote, Perú",
+          "value": 176
+        },
+        {
+          "label": "Cuzco, Perú",
+          "value": 174
+        },
+        {
+          "label": "Barquisimeto, Estado Lara, Venezuela",
+          "value": 159
+        },
+        {
+          "label": "Valencia, Carabobo, Venezuela",
+          "value": 158
+        },
+        {
+          "label": "Juliaca, Perú",
+          "value": 157
+        },
+        {
+          "label": "Pasto, Colombia",
+          "value": 150
+        },
+        {
+          "label": "Bucaramanga, Santander, Colombia",
+          "value": 150
+        },
+        {
+          "label": "Arequipa, Perú",
+          "value": 148
+        },
+        {
+          "label": "Santa Marta, Colombia",
+          "value": 139
+        },
+        {
+          "label": "Cajamarca, Perú",
+          "value": 138
+        },
+        {
+          "label": "Ciudad Guayana, Estado Bolívar, Venezuela",
+          "value": 137
+        },
+        {
+          "label": "Ecatepec de Morelos, Estado de México, México",
+          "value": 136
+        },
+        {
+          "label": "Iquitos, Perú",
+          "value": 133
+        },
+        {
+          "label": "Tijuana, Península de Baja California, México",
+          "value": 132
+        },
+        {
+          "label": "Ibagué, Colombia",
+          "value": 132
+        },
+        {
+          "label": "Pucallpa, Perú",
+          "value": 128
+        },
+        {
+          "label": "Popayán, Colombia",
+          "value": 127
+        },
+        {
+          "label": "Ayacucho, Perú",
+          "value": 123
+        },
+        {
+          "label": "Villavicencio, Meta, Colombia",
+          "value": 123
+        },
+        {
+          "label": "Soledad, Colombia",
+          "value": 122
+        },
+        {
+          "label": "Maracay, Aragua, Venezuela",
+          "value": 122
+        },
+        {
+          "label": "Ciudad Juárez, México",
+          "value": 120
+        },
+        {
+          "label": "Guadalajara, Jalisco, México",
+          "value": 120
+        },
+        {
+          "label": "Valledupar, Colombia",
+          "value": 118
+        },
+        {
+          "label": "Sullana, Perú",
+          "value": 115
+        },
+        {
+          "label": "San Luis Potosí, México",
+          "value": 112
+        },
+        {
+          "label": "Castilla, Peru",
+          "value": 112
+        },
+        {
+          "label": "Callao, Perú",
+          "value": 110
+        },
+        {
+          "label": "León, México",
+          "value": 109
+        },
+        {
+          "label": "Tacna, Perú",
+          "value": 107
+        }
+      ]
+    },
+    "posts_api": [],
+    "posts_api_available": false,
+    "posts_api_note": "(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-permissions#manage-pages and https://developers.facebook.com/docs/apps/review/feature#reference-PAGES_ACCESS for details."
+  },
+  "metricool": {
+    "imported_files": [
+      {
+        "file": "facebook-posts_2026-11-01_2026-11-30.csv",
+        "kind": "fb_posts",
+        "rows": 5
+      },
+      {
+        "file": "facebook-stories_2026-11-01_2026-11-30.csv",
+        "kind": "fb_stories",
+        "rows": 14
+      },
+      {
+        "file": "instagram-stories_2026-11-01_2026-11-30.csv",
+        "kind": "ig_stories",
+        "rows": 16
+      }
+    ],
+    "ig_stories": [
+      {
+        "id": "ig_story_2026-11_02",
+        "date": "2026-11-28 10:52",
+        "type": "VIDEO",
+        "caption": "Historia (video) — 2026-11-28",
+        "reach": 488,
+        "impressions": 517,
+        "replies": 0,
+        "shares": 0,
+        "taps_forward": 124,
+        "taps_back": 25,
+        "exits": 28,
+        "retention_pct": 94.3,
+        "permalink": "https://www.instagram.com/stories/baslac.latinoamerica/4040406107479966261",
+        "thumb": "assets/thumbs/2026-11/ig_story_02.jpg"
+      },
+      {
+        "id": "ig_story_2026-11_16",
+        "date": "2026-11-06 00:03",
+        "type": "VIDEO",
+        "caption": "Historia (video) — 2026-11-06",
+        "reach": 418,
+        "impressions": 430,
+        "replies": 1,
+        "shares": 0,
+        "taps_forward": 215,
+        "taps_back": 8,
+        "exits": 62,
+        "retention_pct": 85.2,
+        "permalink": "https://www.instagram.com/stories/baslac.latinoamerica/4024134131356720055",
+        "thumb": "assets/thumbs/2026-11/ig_story_16.jpg"
+      },
+      {
+        "id": "ig_story_2026-11_15",
+        "date": "2026-11-06 00:03",
+        "type": "VIDEO",
+        "caption": "Historia (video) — 2026-11-06",
+        "reach": 366,
+        "impressions": 383,
+        "replies": 0,
+        "shares": 0,
+        "taps_forward": 215,
+        "taps_back": 37,
+        "exits": 28,
+        "retention_pct": 92.3,
+        "permalink": "https://www.instagram.com/stories/baslac.latinoamerica/4024134280699084828",
+        "thumb": "assets/thumbs/2026-11/ig_story_15.jpg"
+      },
+      {
+        "id": "ig_story_2026-11_14",
+        "date": "2026-11-06 00:03",
+        "type": "VIDEO",
+        "caption": "Historia (video) — 2026-11-06",
+        "reach": 340,
+        "impressions": 357,
+        "replies": 0,
+        "shares": 0,
+        "taps_forward": 211,
+        "taps_back": 22,
+        "exits": 6,
+        "retention_pct": 98.2,
+        "permalink": "https://www.instagram.com/stories/baslac.latinoamerica/4024134372923464834",
+        "thumb": "assets/thumbs/2026-11/ig_story_14.jpg"
+      },
+      {
+        "id": "ig_story_2026-11_13",
+        "date": "2026-11-06 00:04",
+        "type": "VIDEO",
+        "caption": "Historia (video) — 2026-11-06",
+        "reach": 323,
+        "impressions": 338,
+        "replies": 0,
+        "shares": 0,
+        "taps_forward": 212,
+        "taps_back": 22,
+        "exits": 9,
+        "retention_pct": 97.2,
+        "permalink": "https://www.instagram.com/stories/baslac.latinoamerica/4024134575894190356",
+        "thumb": "assets/thumbs/2026-11/ig_story_13.jpg"
+      },
+      {
+        "id": "ig_story_2026-11_03",
+        "date": "2026-11-28 10:52",
+        "type": "IMAGE",
+        "caption": "Historia (image) — 2026-11-28",
+        "reach": 307,
+        "impressions": 320,
+        "replies": 0,
+        "shares": 0,
+        "taps_forward": 178,
+        "taps_back": 4,
+        "exits": 28,
+        "retention_pct": 90.9,
+        "permalink": "https://www.instagram.com/stories/baslac.latinoamerica/4040405861400220050",
+        "thumb": "assets/thumbs/2026-11/ig_story_03.jpg"
+      },
+      {
+        "id": "ig_story_2026-11_06",
+        "date": "2026-11-18 19:19",
+        "type": "VIDEO",
+        "caption": "Historia (video) — 2026-11-18",
+        "reach": 263,
+        "impressions": 264,
+        "replies": 0,
+        "shares": 0,
+        "taps_forward": 158,
+        "taps_back": 3,
+        "exits": 67,
+        "retention_pct": 74.5,
+        "permalink": "https://www.instagram.com/stories/baslac.latinoamerica/4033413678103162783",
+        "thumb": "assets/thumbs/2026-11/ig_story_06.jpg"
+      },
+      {
+        "id": "ig_story_2026-11_12",
+        "date": "2026-11-06 00:04",
+        "type": "VIDEO",
+        "caption": "Historia (video) — 2026-11-06",
+        "reach": 236,
+        "impressions": 243,
+        "replies": 0,
+        "shares": 0,
+        "taps_forward": 210,
+        "taps_back": 20,
+        "exits": 11,
+        "retention_pct": 95.3,
+        "permalink": "https://www.instagram.com/stories/baslac.latinoamerica/4024134754034672396",
+        "thumb": "assets/thumbs/2026-11/ig_story_12.jpg"
+      },
+      {
+        "id": "ig_story_2026-11_11",
+        "date": "2026-11-06 00:04",
+        "type": "VIDEO",
+        "caption": "Historia (video) — 2026-11-06",
+        "reach": 225,
+        "impressions": 230,
+        "replies": 1,
+        "shares": 0,
+        "taps_forward": 203,
+        "taps_back": 14,
+        "exits": 8,
+        "retention_pct": 96.4,
+        "permalink": "https://www.instagram.com/stories/baslac.latinoamerica/4024134826923313829",
+        "thumb": "assets/thumbs/2026-11/ig_story_11.jpg"
+      },
+      {
+        "id": "ig_story_2026-11_10",
+        "date": "2026-11-06 00:04",
+        "type": "VIDEO",
+        "caption": "Historia (video) — 2026-11-06",
+        "reach": 218,
+        "impressions": 222,
+        "replies": 0,
+        "shares": 0,
+        "taps_forward": 165,
+        "taps_back": 20,
+        "exits": 15,
+        "retention_pct": 93.1,
+        "permalink": "https://www.instagram.com/stories/baslac.latinoamerica/4024134917578979039",
+        "thumb": "assets/thumbs/2026-11/ig_story_10.jpg"
+      },
+      {
+        "id": "ig_story_2026-11_09",
+        "date": "2026-11-06 00:04",
+        "type": "VIDEO",
+        "caption": "Historia (video) — 2026-11-06",
+        "reach": 202,
+        "impressions": 208,
+        "replies": 1,
+        "shares": 0,
+        "taps_forward": 154,
+        "taps_back": 18,
+        "exits": 42,
+        "retention_pct": 79.2,
+        "permalink": "https://www.instagram.com/stories/baslac.latinoamerica/4024135009719442915",
+        "thumb": "assets/thumbs/2026-11/ig_story_09.jpg"
+      },
+      {
+        "id": "ig_story_2026-11_01",
+        "date": "2026-11-29 08:35",
+        "type": "VIDEO",
+        "caption": "Historia (video) — 2026-11-29",
+        "reach": 196,
+        "impressions": 202,
+        "replies": 1,
+        "shares": 0,
+        "taps_forward": 130,
+        "taps_back": 6,
+        "exits": 52,
+        "retention_pct": 73.5,
+        "permalink": "https://www.instagram.com/stories/baslac.latinoamerica/4041062067097809935",
+        "thumb": "assets/thumbs/2026-11/ig_story_01.jpg"
+      },
+      {
+        "id": "ig_story_2026-11_07",
+        "date": "2026-11-14 12:35",
+        "type": "IMAGE",
+        "caption": "Historia (image) — 2026-11-14",
+        "reach": 151,
+        "impressions": 152,
+        "replies": 0,
+        "shares": 0,
+        "taps_forward": 103,
+        "taps_back": 4,
+        "exits": 25,
+        "retention_pct": 83.4,
+        "permalink": "https://www.instagram.com/stories/baslac.latinoamerica/4030310901858475988",
+        "thumb": "assets/thumbs/2026-11/ig_story_07.jpg"
+      },
+      {
+        "id": "ig_story_2026-11_08",
+        "date": "2026-11-13 06:27",
+        "type": "VIDEO",
+        "caption": "Historia (video) — 2026-11-13",
+        "reach": 143,
+        "impressions": 146,
+        "replies": 0,
+        "shares": 0,
+        "taps_forward": 91,
+        "taps_back": 7,
+        "exits": 50,
+        "retention_pct": 65.0,
+        "permalink": "https://www.instagram.com/stories/baslac.latinoamerica/4029400914519037870",
+        "thumb": "assets/thumbs/2026-11/ig_story_08.jpg"
+      },
+      {
+        "id": "ig_story_2026-11_05",
+        "date": "2026-11-20 17:28",
+        "type": "VIDEO",
+        "caption": "Historia (video) — 2026-11-20",
+        "reach": 113,
+        "impressions": 113,
+        "replies": 0,
+        "shares": 0,
+        "taps_forward": 82,
+        "taps_back": 0,
+        "exits": 17,
+        "retention_pct": 85.0,
+        "permalink": "https://www.instagram.com/stories/baslac.latinoamerica/4034807127243101852",
+        "thumb": "assets/thumbs/2026-11/ig_story_05.jpg"
+      },
+      {
+        "id": "ig_story_2026-11_04",
+        "date": "2026-11-20 17:28",
+        "type": "VIDEO",
+        "caption": "Historia (video) — 2026-11-20",
+        "reach": 97,
+        "impressions": 98,
+        "replies": 0,
+        "shares": 0,
+        "taps_forward": 68,
+        "taps_back": 4,
+        "exits": 30,
+        "retention_pct": 69.1,
+        "permalink": "https://www.instagram.com/stories/baslac.latinoamerica/4034807263767720490",
+        "thumb": "assets/thumbs/2026-11/ig_story_04.jpg"
+      }
+    ],
+    "ig_followers_override": null,
+    "fb_posts": [
+      {
+        "id": "fb_post_2026-11_05",
+        "date": "2026-11-10 19:03",
+        "type": "album",
+        "caption": "🔧🎨 ¡Cada trabajo tiene su transparente ideal!\nTe damos una mano para elegir el de baslac según lo que necesites 👇\n\n⚡ 40-10 Clear Rápido: ideal para piezas sueltas y hasta 2 o 3 paneles verticales.\n🛠️ 40-21 Clear Premixed: el comodín que te simplifica el trabajo. Mezcla directa 5:1 con catalizador 50-L21, sin diluyente.\n✨ 40-22 Clear Universal y 40-40 Clear TOP: resistencia al descuelgue, robustez para el día a día y brillo premium para los acabados más exigentes.\n\n💪 Elige el transparente indicado y dale a cada trabajo el acabado que se merece.",
+        "reach": 3791,
+        "views": 5583,
+        "reactions": 70,
+        "comments": 8,
+        "shares": 9,
+        "clicks": 206,
+        "link_clicks": 0,
+        "video_views": 0,
+        "interactions": 293,
+        "engagement_rate": 7.73,
+        "permalink": "https://facebook.com/1009045727077970/posts/2005170587465474",
+        "thumb": "assets/thumbs/2026-11/fb_post_05.jpg"
+      },
+      {
+        "id": "fb_post_2026-11_03",
+        "date": "2026-11-20 16:31",
+        "type": "photo",
+        "caption": "🎮 Misión Repintado desbloqueada. En el taller baslac, el equipo le da un nuevo color a este coupé. 🎨\n\nSi llegara a tu taller, ¿de qué color lo pintarías?\n\n#baslac #RepintadoAutomotriz #MisiónRepintado",
+        "reach": 985,
+        "views": 1387,
+        "reactions": 26,
+        "comments": 0,
+        "shares": 3,
+        "clicks": 26,
+        "link_clicks": 0,
+        "video_views": 0,
+        "interactions": 55,
+        "engagement_rate": 5.58,
+        "permalink": "https://facebook.com/1009045727077970/posts/2019077016074831",
+        "thumb": "assets/thumbs/2026-11/fb_post_03.jpg"
+      },
+      {
+        "id": "fb_post_2026-11_01",
+        "date": "2026-11-27 19:02",
+        "type": "photo",
+        "caption": "🎨 ¿Sabías que la calibración de la pistola hace la diferencia?\n\n👎 Poca presión: gota gruesa y riesgo de piel de naranja.\n💨 Demasiada presión: nube seca y alteración de la orientación de los aluminios en bases metalizadas.\nPara las Series 35 y 30 de baslac: la boquilla y la presión correctas son clave para lograr una aplicación uniforme y un acabado parejo 👌\n\n💡 Calibrar con precisión para no repetir piezas #HaceSentido 🚗✨",
+        "reach": 679,
+        "views": 1030,
+        "reactions": 13,
+        "comments": 0,
+        "shares": 2,
+        "clicks": 13,
+        "link_clicks": 0,
+        "video_views": 0,
+        "interactions": 28,
+        "engagement_rate": 4.12,
+        "permalink": "https://facebook.com/1009045727077970/posts/2028028105179722",
+        "thumb": "assets/thumbs/2026-11/fb_post_01.jpg"
+      },
+      {
+        "id": "fb_post_2026-11_04",
+        "date": "2026-11-12 18:31",
+        "type": "album",
+        "caption": "🔧🎨 Más barniz no significa mejor acabado.\nCon baslac 40-10 Clear Rápido y 40-22 Clear Universal, respetar el espesor ideal en 2 manos hace la diferencia👌\n\n⚠️ Excederte puede retrasar el curado en profundidad, reducir la resistencia al descuelgue y perjudicar el brillo final.\n\n💡 Sigue la ficha técnica: cuidas tu bolsillo, evitas retrabajos y reduces el riesgo de garantías.\nCon baslac cada aplicación te rinde 💪",
+        "reach": 470,
+        "views": 863,
+        "reactions": 19,
+        "comments": 0,
+        "shares": 5,
+        "clicks": 35,
+        "link_clicks": 0,
+        "video_views": 0,
+        "interactions": 59,
+        "engagement_rate": 12.55,
+        "permalink": "https://facebook.com/1009045727077970/posts/2007812083867991",
+        "thumb": "assets/thumbs/2026-11/fb_post_04.jpg"
+      },
+      {
+        "id": "fb_post_2026-11_02",
+        "date": "2026-11-23 12:05",
+        "type": "album",
+        "caption": "🚗 ¿Por qué el ligante 35-M00 es clave en la Serie 35 de baslac?\n\nNo es solo una cuestión de mezcla, ayuda a ajustar la viscosidad, mejora la aplicación y favorece la correcta orientación de los pigmentos, especialmente en colores metalizados y perlados ✨\n¿El resultado? Una capa bicapa más uniforme y un acabado homogéneo, con un curado adecuado.\n\n💡 Respeta los porcentajes indicados en la ficha técnica y consigue el mejor resultado en cada repintado.",
+        "reach": 508,
+        "views": 743,
+        "reactions": 15,
+        "comments": 0,
+        "shares": 2,
+        "clicks": 23,
+        "link_clicks": 0,
+        "video_views": 0,
+        "interactions": 40,
+        "engagement_rate": 7.87,
+        "permalink": "https://facebook.com/1009045727077970/posts/2022559902393209",
+        "thumb": "assets/thumbs/2026-11/fb_post_02.jpg"
+      }
+    ],
+    "fb_reels": [],
+    "fb_stories": [
+      {
+        "id": "fb_story_2026-11_04",
+        "date": "2026-11-29 08:37",
+        "type": "VIDEO",
+        "thumb": "assets/thumbs/2026-11/fb_story_04.jpg"
+      },
+      {
+        "id": "fb_story_2026-11_06",
+        "date": "2026-11-28 10:53",
+        "type": "VIDEO",
+        "thumb": "assets/thumbs/2026-11/fb_story_06.jpg"
+      },
+      {
+        "id": "fb_story_2026-11_09",
+        "date": "2026-11-28 10:52",
+        "type": "PHOTO",
+        "thumb": "assets/thumbs/2026-11/fb_story_09.jpg"
+      },
+      {
+        "id": "fb_story_2026-11_05",
+        "date": "2026-11-20 17:29",
+        "type": "VIDEO",
+        "thumb": "assets/thumbs/2026-11/fb_story_05.jpg"
+      },
+      {
+        "id": "fb_story_2026-11_01",
+        "date": "2026-11-18 19:21",
+        "type": "VIDEO",
+        "thumb": "assets/thumbs/2026-11/fb_story_01.jpg"
+      },
+      {
+        "id": "fb_story_2026-11_02",
+        "date": "2026-11-14 12:35",
+        "type": "PHOTO",
+        "thumb": "assets/thumbs/2026-11/fb_story_02.jpg"
+      },
+      {
+        "id": "fb_story_2026-11_11",
+        "date": "2026-11-06 00:05",
+        "type": "VIDEO",
+        "thumb": "assets/thumbs/2026-11/fb_story_11.jpg"
+      },
+      {
+        "id": "fb_story_2026-11_12",
+        "date": "2026-11-06 00:05",
+        "type": "VIDEO",
+        "thumb": "assets/thumbs/2026-11/fb_story_12.jpg"
+      },
+      {
+        "id": "fb_story_2026-11_03",
+        "date": "2026-11-06 00:04",
+        "type": "VIDEO",
+        "thumb": "assets/thumbs/2026-11/fb_story_03.jpg"
+      },
+      {
+        "id": "fb_story_2026-11_07",
+        "date": "2026-11-06 00:04",
+        "type": "VIDEO",
+        "thumb": "assets/thumbs/2026-11/fb_story_07.jpg"
+      },
+      {
+        "id": "fb_story_2026-11_10",
+        "date": "2026-11-06 00:04",
+        "type": "VIDEO",
+        "thumb": "assets/thumbs/2026-11/fb_story_10.jpg"
+      },
+      {
+        "id": "fb_story_2026-11_14",
+        "date": "2026-11-06 00:04",
+        "type": "VIDEO",
+        "thumb": "assets/thumbs/2026-11/fb_story_14.jpg"
+      },
+      {
+        "id": "fb_story_2026-11_08",
+        "date": "2026-11-06 00:03",
+        "type": "VIDEO",
+        "thumb": "assets/thumbs/2026-11/fb_story_08.jpg"
+      },
+      {
+        "id": "fb_story_2026-11_13",
+        "date": "2026-11-06 00:03",
+        "type": "VIDEO",
+        "thumb": "assets/thumbs/2026-11/fb_story_13.jpg"
+      }
+    ],
+    "third_party_shared": []
+  }
+}

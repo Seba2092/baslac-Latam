@@ -1,0 +1,18 @@
+# Credenciales y configuración local (NUNCA subir a Git)
+.env
+.env.*
+!.env.example
+config.local.json
+
+# Datos crudos e importaciones temporales
+data/raw/
+imports/*
+!imports/README.md
+
+# Salida compilada y cachés
+dist/
+dashboard.html
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

@@ -1,0 +1,25 @@
+{
+  "client_name": "baslac Latam",
+  "client_short": "baslac",
+  "brand_colors": {
+    "primary": "#0089CF",
+    "primary_dark": "#0069A3",
+    "bg_dark": "#0F1419",
+    "surface": "#161D24",
+    "accent": "#22D3EE"
+  },
+  "meta": {
+    "graph_version": "v21.0",
+    "page_id": "1014428238767901",
+    "page_name": "baslac (@baslaclatam)",
+    "ig_id": "17841444384826098",
+    "ig_username": "baslac.latinoamerica"
+  },
+  "channels": {
+    "instagram_organic": true,
+    "facebook_organic": true,
+    "meta_ads": false,
+    "google_ads": false
+  },
+  "default_first_month": "2026-11"
+}

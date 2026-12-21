@@ -1,0 +1,1487 @@
+{
+  "month": "2026-10",
+  "start_date": "2026-10-01",
+  "end_date": "2026-10-31",
+  "fetched_at": "2026-12-21T21:58:32.517606+00:00",
+  "client": "baslac Latam",
+  "instagram": {
+    "account": {
+      "id": "17841444384826098",
+      "username": "baslac.latinoamerica",
+      "name": "baslac Latinoamerica - Repintura Automotriz",
+      "followers_snapshot_live": 4973,
+      "follows_count": 163,
+      "media_count_total": 537
+    },
+    "summary": {
+      "views": 10006,
+      "reach": 2257,
+      "accounts_engaged": 111,
+      "total_interactions": 211,
+      "likes": 165,
+      "comments": 1,
+      "shares": 24,
+      "saves": 13,
+      "profile_views": 198,
+      "profile_links_taps": 0,
+      "new_followers": 62,
+      "unfollows": 28,
+      "net_followers": 34,
+      "posts_count": 7,
+      "reels_count": 2,
+      "engagement_rate_posts": 5.77,
+      "engagement_rate_reels": 7.87,
+      "avg_daily_reach": 129.1
+    },
+    "breakdowns": {
+      "views_by_type": {
+        "AD": 2,
+        "STORY": 1834,
+        "POST": 1987,
+        "REEL": 3025,
+        "CAROUSEL_CONTAINER": 3158
+      },
+      "views_by_follow": {
+        "UNKNOWN": 7,
+        "NON_FOLLOWER": 2703,
+        "FOLLOWER": 7296
+      },
+      "reach_by_type": {
+        "AD": 1,
+        "POST": 892,
+        "REEL": 1448,
+        "STORY": 379,
+        "CAROUSEL_CONTAINER": 790
+      },
+      "reach_by_follow": {
+        "NON_FOLLOWER": 1270,
+        "FOLLOWER": 962
+      },
+      "interactions_by_type": {
+        "POST": 103,
+        "STORY": 29,
+        "REEL": 79
+      }
+    },
+    "daily_reach": [
+      {
+        "date": "2026-10-01",
+        "value": 323
+      },
+      {
+        "date": "2026-10-02",
+        "value": 355
+      },
+      {
+        "date": "2026-10-03",
+        "value": 116
+      },
+      {
+        "date": "2026-10-04",
+        "value": 24
+      },
+      {
+        "date": "2026-10-05",
+        "value": 17
+      },
+      {
+        "date": "2026-10-06",
+        "value": 32
+      },
+      {
+        "date": "2026-10-07",
+        "value": 20
+      },
+      {
+        "date": "2026-10-08",
+        "value": 319
+      },
+      {
+        "date": "2026-10-09",
+        "value": 182
+      },
+      {
+        "date": "2026-10-10",
+        "value": 99
+      },
+      {
+        "date": "2026-10-11",
+        "value": 35
+      },
+      {
+        "date": "2026-10-12",
+        "value": 20
+      },
+      {
+        "date": "2026-10-13",
+        "value": 13
+      },
+      {
+        "date": "2026-10-14",
+        "value": 87
+      },
+      {
+        "date": "2026-10-15",
+        "value": 149
+      },
+      {
+        "date": "2026-10-16",
+        "value": 250
+      },
+      {
+        "date": "2026-10-17",
+        "value": 91
+      },
+      {
+        "date": "2026-10-18",
+        "value": 179
+      },
+      {
+        "date": "2026-10-19",
+        "value": 262
+      },
+      {
+        "date": "2026-10-20",
+        "value": 114
+      },
+      {
+        "date": "2026-10-21",
+        "value": 82
+      },
+      {
+        "date": "2026-10-22",
+        "value": 117
+      },
+      {
+        "date": "2026-10-23",
+        "value": 329
+      },
+      {
+        "date": "2026-10-24",
+        "value": 77
+      },
+      {
+        "date": "2026-10-25",
+        "value": 34
+      },
+      {
+        "date": "2026-10-26",
+        "value": 35
+      },
+      {
+        "date": "2026-10-27",
+        "value": 207
+      },
+      {
+        "date": "2026-10-28",
+        "value": 109
+      },
+      {
+        "date": "2026-10-29",
+        "value": 29
+      },
+      {
+        "date": "2026-10-30",
+        "value": 158
+      },
+      {
+        "date": "2026-10-31",
+        "value": 139
+      }
+    ],
+    "daily_followers": [],
+    "daily_followers_note": "(#100) (follower_count) metric only supports querying data for the last 30 days excluding the current day",
+    "demographics": {
+      "gender": [
+        {
+          "label": "M",
+          "value": 4058
+        },
+        {
+          "label": "U",
+          "value": 576
+        },
+        {
+          "label": "F",
+          "value": 293
+        }
+      ],
+      "age": [
+        {
+          "label": "35-44",
+          "value": 1653
+        },
+        {
+          "label": "25-34",
+          "value": 1394
+        },
+        {
+          "label": "45-54",
+          "value": 909
+        },
+        {
+          "label": "55-64",
+          "value": 516
+        },
+        {
+          "label": "65+",
+          "value": 239
+        },
+        {
+          "label": "18-24",
+          "value": 208
+        },
+        {
+          "label": "13-17",
+          "value": 8
+        }
+      ],
+      "country": [
+        {
+          "label": "AR",
+          "value": 1296
+        },
+        {
+          "label": "CO",
+          "value": 982
+        },
+        {
+          "label": "VE",
+          "value": 964
+        },
+        {
+          "label": "CL",
+          "value": 617
+        },
+        {
+          "label": "PE",
+          "value": 254
+        },
+        {
+          "label": "BR",
+          "value": 155
+        },
+        {
+          "label": "MX",
+          "value": 111
+        },
+        {
+          "label": "US",
+          "value": 99
+        },
+        {
+          "label": "ES",
+          "value": 76
+        },
+        {
+          "label": "UY",
+          "value": 72
+        },
+        {
+          "label": "IR",
+          "value": 34
+        },
+        {
+          "label": "EC",
+          "value": 24
+        },
+        {
+          "label": "CN",
+          "value": 15
+        },
+        {
+          "label": "PT",
+          "value": 14
+        },
+        {
+          "label": "DE",
+          "value": 13
+        },
+        {
+          "label": "PY",
+          "value": 11
+        },
+        {
+          "label": "CR",
+          "value": 9
+        },
+        {
+          "label": "SA",
+          "value": 8
+        },
+        {
+          "label": "GT",
+          "value": 8
+        },
+        {
+          "label": "PA",
+          "value": 8
+        },
+        {
+          "label": "JP",
+          "value": 7
+        },
+        {
+          "label": "BO",
+          "value": 7
+        },
+        {
+          "label": "GB",
+          "value": 7
+        },
+        {
+          "label": "IN",
+          "value": 7
+        },
+        {
+          "label": "IT",
+          "value": 7
+        },
+        {
+          "label": "TR",
+          "value": 7
+        },
+        {
+          "label": "ZA",
+          "value": 6
+        },
+        {
+          "label": "DO",
+          "value": 5
+        },
+        {
+          "label": "FR",
+          "value": 5
+        },
+        {
+          "label": "CA",
+          "value": 5
+        },
+        {
+          "label": "AU",
+          "value": 5
+        },
+        {
+          "label": "HN",
+          "value": 4
+        },
+        {
+          "label": "SV",
+          "value": 4
+        },
+        {
+          "label": "AE",
+          "value": 4
+        },
+        {
+          "label": "KZ",
+          "value": 4
+        },
+        {
+          "label": "PR",
+          "value": 3
+        },
+        {
+          "label": "RU",
+          "value": 3
+        },
+        {
+          "label": "IQ",
+          "value": 3
+        },
+        {
+          "label": "GR",
+          "value": 3
+        },
+        {
+          "label": "AM",
+          "value": 3
+        },
+        {
+          "label": "CU",
+          "value": 3
+        },
+        {
+          "label": "CW",
+          "value": 3
+        },
+        {
+          "label": "NG",
+          "value": 3
+        },
+        {
+          "label": "NL",
+          "value": 3
+        },
+        {
+          "label": "CH",
+          "value": 2
+        }
+      ],
+      "city": [
+        {
+          "label": "Santiago, Santiago Metropolitan Region",
+          "value": 322
+        },
+        {
+          "label": "Bogotá, Distrito Especial",
+          "value": 200
+        },
+        {
+          "label": "Medellín, Antioquia",
+          "value": 200
+        },
+        {
+          "label": "Lima, Lima Region",
+          "value": 153
+        },
+        {
+          "label": "Caracas, Capital District",
+          "value": 146
+        },
+        {
+          "label": "Barquisimeto, Lara",
+          "value": 67
+        },
+        {
+          "label": "Maracaibo, Zulia",
+          "value": 65
+        },
+        {
+          "label": "Córdoba, Córdoba",
+          "value": 47
+        },
+        {
+          "label": "Santiago de Cali, Valle del Cauca",
+          "value": 45
+        },
+        {
+          "label": "Buenos Aires, Ciudad Autónoma de Buenos Aires",
+          "value": 45
+        },
+        {
+          "label": "Valencia, Carabobo",
+          "value": 44
+        },
+        {
+          "label": "Ciudad Guayana, Bolívar (state)",
+          "value": 36
+        },
+        {
+          "label": "San Cristóbal, Táchira",
+          "value": 33
+        },
+        {
+          "label": "Barranquilla, Atlantico",
+          "value": 33
+        },
+        {
+          "label": "Maracay, Aragua",
+          "value": 26
+        },
+        {
+          "label": "Rosario, Santa Fe",
+          "value": 26
+        },
+        {
+          "label": "Montevideo, Montevideo Department",
+          "value": 24
+        },
+        {
+          "label": "San Francisco, Zulia",
+          "value": 22
+        },
+        {
+          "label": "Mar del Plata, Buenos Aires",
+          "value": 21
+        },
+        {
+          "label": "Bello, Antioquia",
+          "value": 21
+        },
+        {
+          "label": "Mexico City, Distrito Federal",
+          "value": 20
+        },
+        {
+          "label": "Mérida, Mérida",
+          "value": 20
+        },
+        {
+          "label": "Bucaramanga, Santander",
+          "value": 19
+        },
+        {
+          "label": "Envigado, Antioquia",
+          "value": 19
+        },
+        {
+          "label": "Cartagena, Bolivar",
+          "value": 19
+        },
+        {
+          "label": "Maturín, Monagas",
+          "value": 17
+        },
+        {
+          "label": "Neuquén, Neuquén",
+          "value": 15
+        },
+        {
+          "label": "Barinas, Barinas",
+          "value": 15
+        },
+        {
+          "label": "Corrientes, Corrientes",
+          "value": 15
+        },
+        {
+          "label": "Itagüí, Antioquia",
+          "value": 15
+        },
+        {
+          "label": "São Paulo, São Paulo (state)",
+          "value": 14
+        },
+        {
+          "label": "La Serena, Coquimbo Region",
+          "value": 14
+        },
+        {
+          "label": "Araure, Portuguesa",
+          "value": 14
+        },
+        {
+          "label": "Coquimbo, Coquimbo Region",
+          "value": 14
+        },
+        {
+          "label": "Coro, Falcón",
+          "value": 14
+        },
+        {
+          "label": "Barcelona, Anzoátegui",
+          "value": 13
+        },
+        {
+          "label": "Guatire, Miranda (state)",
+          "value": 13
+        },
+        {
+          "label": "Manizales, Caldas",
+          "value": 13
+        },
+        {
+          "label": "Los Ángeles, Bío Bío Region",
+          "value": 13
+        },
+        {
+          "label": "Sabaneta, Antioquia",
+          "value": 13
+        },
+        {
+          "label": "Temuco, Araucanía Region",
+          "value": 12
+        },
+        {
+          "label": "Guarenas, Miranda (state)",
+          "value": 12
+        },
+        {
+          "label": "Presidencia Roque Sáenz Peña, Chaco",
+          "value": 12
+        },
+        {
+          "label": "Valledupar, Cesar",
+          "value": 12
+        },
+        {
+          "label": "Santa Rosa, La Pampa",
+          "value": 12
+        }
+      ]
+    },
+    "posts": [
+      {
+        "id": "18097399511388561",
+        "date": "2026-10-16",
+        "timestamp": "2026-10-16T22:03:19+0000",
+        "media_type": "IMAGE",
+        "product_type": "FEED",
+        "username": "baslac.latinoamerica",
+        "caption": "🛠️ Una buena reparación comienza con una superficie bien preparada.\n\nSigue estos 3 pasos clave de limpieza y sellado para obtener una base adecuada antes de continuar con el proceso:\n1️⃣ Desengrasa con 70-10 Silicon Remover.\n2️⃣ Rellena o promueve la adherencia: Masilla 12-20.\n3️⃣ Prepara el metal vivo con Imprimación Fosfatante 27-10.\n\n🎯 Un proceso claro, paso a paso, para trabajar con mayor precisión y eficiencia.",
+        "permalink": "https://www.instagram.com/p/Dekj8bDgIc4/",
+        "thumb": "assets/thumbs/2026-10/ig_18097399511388561.jpg",
+        "views": 1255,
+        "reach": 764,
+        "likes": 17,
+        "comments": 0,
+        "saves": 0,
+        "shares": 3,
+        "interactions": 22,
+        "engagement_rate": 2.88
+      },
+      {
+        "id": "17946569022300963",
+        "date": "2026-10-08",
+        "timestamp": "2026-10-08T22:03:09+0000",
+        "media_type": "CAROUSEL_ALBUM",
+        "product_type": "FEED",
+        "username": "baslac.latinoamerica",
+        "caption": "⏱️ Menos tiempo en cabina. Más vehículos listos para entregar. Transparente Rápido 40-10, acelera el proceso de reparación de piezas pequeñas y optimiza los tiempos de entrega.\n\n🚗 Secado en solo 20 minutos a 60 °C\n🌬️ ó 2 horas al aire a 20 °C\n\nUna solución pensada para agilizar el trabajo y acelerar la rotación de vehículos #HaceSentido",
+        "permalink": "https://www.instagram.com/p/DeP9kPVjuyy/",
+        "thumb": "assets/thumbs/2026-10/ig_17946569022300963.jpg",
+        "views": 1204,
+        "reach": 543,
+        "likes": 18,
+        "comments": 0,
+        "saves": 3,
+        "shares": 2,
+        "interactions": 26,
+        "engagement_rate": 4.79
+      },
+      {
+        "id": "17969157117192824",
+        "date": "2026-10-27",
+        "timestamp": "2026-10-27T21:02:18+0000",
+        "media_type": "CAROUSEL_ALBUM",
+        "product_type": "FEED",
+        "username": "baslac.latinoamerica",
+        "caption": "🎨 La fórmula correcta hace la diferencia.\nPara preparar correctamente la serie 30 esmalte poliuretano, sigue las proporciones indicadas para obtener el rendimiento esperado\n\n📌 La proporción adecuada y el producto indicado según la temperatura son claves para un proceso de aplicación eficiente.\n\n¡Guarda este contenido para cuando lo necesites!",
+        "permalink": "https://www.instagram.com/p/DfAxtKhkXMO/",
+        "thumb": "assets/thumbs/2026-10/ig_17969157117192824.jpg",
+        "views": 979,
+        "reach": 380,
+        "likes": 24,
+        "comments": 0,
+        "saves": 0,
+        "shares": 2,
+        "interactions": 27,
+        "engagement_rate": 7.11
+      },
+      {
+        "id": "18072902435746239",
+        "date": "2026-10-23",
+        "timestamp": "2026-10-23T17:08:18+0000",
+        "media_type": "VIDEO",
+        "product_type": "REELS",
+        "username": "baslac.latinoamerica",
+        "caption": "✨ Cuando el acabado habla por sí solo.\nUn acabado con máxima profundidad óptica, brillo tipo espejo y la resistencia necesaria para enfrentar las condiciones de la intemperie. 💎\n40-40 Clear TOP es el barniz de alta gama de baslac para trabajos generales y acabados donde cada detalle cuenta.\n\n🔝 Máximo acabado. Máxima exigencia.",
+        "permalink": "https://www.instagram.com/reel/De2Dr6DjO_-/",
+        "thumb": "assets/thumbs/2026-10/ig_18072902435746239.jpg",
+        "views": 743,
+        "reach": 520,
+        "likes": 30,
+        "comments": 0,
+        "saves": 3,
+        "shares": 3,
+        "interactions": 38,
+        "engagement_rate": 7.31
+      },
+      {
+        "id": "17952327372321391",
+        "date": "2026-10-14",
+        "timestamp": "2026-10-14T22:24:48+0000",
+        "media_type": "CAROUSEL_ALBUM",
+        "product_type": "FEED",
+        "username": "baslac.latinoamerica",
+        "caption": "🔧 Un solo producto. Dos etapas resueltas.\nLa Masilla Universal 12-20, unifica el proceso de relleno y terminación en una sola aplicación, para trabajar de forma más simple y eficiente.\n\nCon solo 3% de catalizador 56-20, es apta para aplicar sobre chapa, acero galvanizado y aluminio.\n\n⚙️ Menos pasos. Más eficiencia en el proceso de reparación #TieneSentido.",
+        "permalink": "https://www.instagram.com/p/Defc0J3jGa3/",
+        "thumb": "assets/thumbs/2026-10/ig_17952327372321391.jpg",
+        "views": 603,
+        "reach": 252,
+        "likes": 13,
+        "comments": 0,
+        "saves": 0,
+        "shares": 0,
+        "interactions": 14,
+        "engagement_rate": 5.56
+      },
+      {
+        "id": "18133849210703333",
+        "date": "2026-10-31",
+        "timestamp": "2026-10-31T13:03:37+0000",
+        "media_type": "CAROUSEL_ALBUM",
+        "product_type": "FEED",
+        "username": "baslac.latinoamerica",
+        "caption": "🎃👻 3 monstruos que no quieres ver aparecer en tu cabina este Halloween.\n\nOjos de pescado, descuelgues, pintura rajada en plásticos… algunos defectos pueden convertirse en verdaderas pesadillas para el taller.😱\nPero hay algo mejor que combatirlos: prevenirlos. 🛠️\nDesliza el carrusel 👉 y descubre cómo identificar estos problemas y qué soluciones baslac te ayudan a mantenerlos lejos de tu cabina.\n\n📌 Guarda esta guía y prepárate para espantar los defectos.",
+        "permalink": "https://www.instagram.com/p/DfKOGvkjQWO/",
+        "thumb": "assets/thumbs/2026-10/ig_18133849210703333.jpg",
+        "views": 589,
+        "reach": 254,
+        "likes": 12,
+        "comments": 0,
+        "saves": 5,
+        "shares": 1,
+        "interactions": 19,
+        "engagement_rate": 7.48
+      },
+      {
+        "id": "18250623865310901",
+        "date": "2026-10-30",
+        "timestamp": "2026-10-30T20:49:25+0000",
+        "media_type": "VIDEO",
+        "product_type": "REELS",
+        "username": "baslac.latinoamerica",
+        "caption": "En el repintado automotriz, la experiencia del técnico es clave, pero sin las herramientas y la tecnología adecuadas, los tiempos se alargan y los retrabajos aumentan. Invertir en equipos modernos es rentabilidad y calidad garantizada para tu taller.\n\n👉 Guarda este video para tener siempre a mano el recordatorio de optimizar tus procesos.\n\n📲 Comparte este tip del Profe Medina con tu equipo.",
+        "permalink": "https://www.instagram.com/reel/DfIeid_FTlR/",
+        "thumb": "assets/thumbs/2026-10/ig_18250623865310901.jpg",
+        "views": 476,
+        "reach": 357,
+        "likes": 25,
+        "comments": 2,
+        "saves": 1,
+        "shares": 2,
+        "interactions": 31,
+        "engagement_rate": 8.68
+      }
+    ]
+  },
+  "facebook": {
+    "page": {
+      "id": "1014428238767901",
+      "name": "baslac",
+      "username": "baslaclatam",
+      "global_brand_page_name": "baslac (PE, CO, MX, ...)",
+      "global_followers_live": 52270
+    },
+    "summary": {
+      "followers_start": 37262,
+      "followers_end": 37255,
+      "followers_net": -7,
+      "new_followers": 19,
+      "unfollows": 25,
+      "views": 12897,
+      "daily_reach_sum": 8091,
+      "avg_daily_reach": 261.0,
+      "engagements": 440,
+      "page_views": 262,
+      "reactions": 217,
+      "reactions_by_type": {
+        "like": 197,
+        "love": 20
+      }
+    },
+    "daily": [
+      {
+        "date": "2026-10-01",
+        "views": 1237,
+        "reach": 878,
+        "engagements": 16,
+        "page_views": 38,
+        "followers": 37262,
+        "new_followers": 1,
+        "unfollows": 0,
+        "reactions": 10
+      },
+      {
+        "date": "2026-10-02",
+        "views": 813,
+        "reach": 649,
+        "engagements": 19,
+        "page_views": 19,
+        "followers": 37260,
+        "new_followers": 0,
+        "unfollows": 2,
+        "reactions": 13
+      },
+      {
+        "date": "2026-10-03",
+        "views": 573,
+        "reach": 483,
+        "engagements": 30,
+        "page_views": 0,
+        "followers": 37259,
+        "new_followers": 1,
+        "unfollows": 2,
+        "reactions": 15
+      },
+      {
+        "date": "2026-10-04",
+        "views": 338,
+        "reach": 222,
+        "engagements": 5,
+        "page_views": 25,
+        "followers": 37262,
+        "new_followers": 3,
+        "unfollows": 0,
+        "reactions": 3
+      },
+      {
+        "date": "2026-10-05",
+        "views": 691,
+        "reach": 139,
+        "engagements": 38,
+        "page_views": 24,
+        "followers": 37264,
+        "new_followers": 3,
+        "unfollows": 1,
+        "reactions": 20
+      },
+      {
+        "date": "2026-10-06",
+        "views": 119,
+        "reach": 67,
+        "engagements": 4,
+        "page_views": 0,
+        "followers": 37264,
+        "new_followers": 1,
+        "unfollows": 1,
+        "reactions": 3
+      },
+      {
+        "date": "2026-10-07",
+        "views": 99,
+        "reach": 48,
+        "engagements": 0,
+        "page_views": 0,
+        "followers": 37263,
+        "new_followers": 1,
+        "unfollows": 2,
+        "reactions": 0
+      },
+      {
+        "date": "2026-10-08",
+        "views": 294,
+        "reach": 183,
+        "engagements": 15,
+        "page_views": 3,
+        "followers": 37262,
+        "new_followers": 0,
+        "unfollows": 1,
+        "reactions": 7
+      },
+      {
+        "date": "2026-10-09",
+        "views": 276,
+        "reach": 163,
+        "engagements": 7,
+        "page_views": 3,
+        "followers": 37263,
+        "new_followers": 1,
+        "unfollows": 0,
+        "reactions": 1
+      },
+      {
+        "date": "2026-10-10",
+        "views": 120,
+        "reach": 87,
+        "engagements": 4,
+        "page_views": 0,
+        "followers": 37262,
+        "new_followers": 0,
+        "unfollows": 1,
+        "reactions": 2
+      },
+      {
+        "date": "2026-10-11",
+        "views": 54,
+        "reach": 39,
+        "engagements": 1,
+        "page_views": 0,
+        "followers": 37261,
+        "new_followers": 0,
+        "unfollows": 1,
+        "reactions": 1
+      },
+      {
+        "date": "2026-10-12",
+        "views": 73,
+        "reach": 40,
+        "engagements": 2,
+        "page_views": 6,
+        "followers": 37261,
+        "new_followers": 0,
+        "unfollows": 0,
+        "reactions": 2
+      },
+      {
+        "date": "2026-10-13",
+        "views": 54,
+        "reach": 27,
+        "engagements": 0,
+        "page_views": 3,
+        "followers": 37262,
+        "new_followers": 1,
+        "unfollows": 0,
+        "reactions": 0
+      },
+      {
+        "date": "2026-10-14",
+        "views": 433,
+        "reach": 295,
+        "engagements": 30,
+        "page_views": 6,
+        "followers": 37262,
+        "new_followers": 0,
+        "unfollows": 0,
+        "reactions": 9
+      },
+      {
+        "date": "2026-10-15",
+        "views": 1073,
+        "reach": 587,
+        "engagements": 37,
+        "page_views": 6,
+        "followers": 37265,
+        "new_followers": 3,
+        "unfollows": 0,
+        "reactions": 15
+      },
+      {
+        "date": "2026-10-16",
+        "views": 1120,
+        "reach": 524,
+        "engagements": 22,
+        "page_views": 16,
+        "followers": 37262,
+        "new_followers": 0,
+        "unfollows": 3,
+        "reactions": 12
+      },
+      {
+        "date": "2026-10-17",
+        "views": 587,
+        "reach": 387,
+        "engagements": 14,
+        "page_views": 7,
+        "followers": 37262,
+        "new_followers": 0,
+        "unfollows": 0,
+        "reactions": 4
+      },
+      {
+        "date": "2026-10-18",
+        "views": 602,
+        "reach": 456,
+        "engagements": 10,
+        "page_views": 6,
+        "followers": 37261,
+        "new_followers": 0,
+        "unfollows": 1,
+        "reactions": 4
+      },
+      {
+        "date": "2026-10-19",
+        "views": 171,
+        "reach": 94,
+        "engagements": 2,
+        "page_views": 6,
+        "followers": 37261,
+        "new_followers": 0,
+        "unfollows": 0,
+        "reactions": 0
+      },
+      {
+        "date": "2026-10-20",
+        "views": 184,
+        "reach": 81,
+        "engagements": 1,
+        "page_views": 3,
+        "followers": 37259,
+        "new_followers": 0,
+        "unfollows": 2,
+        "reactions": 0
+      },
+      {
+        "date": "2026-10-21",
+        "views": 196,
+        "reach": 75,
+        "engagements": 2,
+        "page_views": 12,
+        "followers": 37257,
+        "new_followers": 0,
+        "unfollows": 2,
+        "reactions": 2
+      },
+      {
+        "date": "2026-10-22",
+        "views": 164,
+        "reach": 73,
+        "engagements": 8,
+        "page_views": 2,
+        "followers": 37256,
+        "new_followers": 0,
+        "unfollows": 1,
+        "reactions": 6
+      },
+      {
+        "date": "2026-10-23",
+        "views": 751,
+        "reach": 551,
+        "engagements": 25,
+        "page_views": 16,
+        "followers": 37256,
+        "new_followers": 0,
+        "unfollows": 0,
+        "reactions": 14
+      },
+      {
+        "date": "2026-10-24",
+        "views": 299,
+        "reach": 234,
+        "engagements": 17,
+        "page_views": 3,
+        "followers": 37256,
+        "new_followers": 0,
+        "unfollows": 0,
+        "reactions": 9
+      },
+      {
+        "date": "2026-10-25",
+        "views": 282,
+        "reach": 194,
+        "engagements": 8,
+        "page_views": 12,
+        "followers": 37257,
+        "new_followers": 1,
+        "unfollows": 0,
+        "reactions": 3
+      },
+      {
+        "date": "2026-10-26",
+        "views": 48,
+        "reach": 43,
+        "engagements": 2,
+        "page_views": 0,
+        "followers": 37256,
+        "new_followers": 0,
+        "unfollows": 1,
+        "reactions": 1
+      },
+      {
+        "date": "2026-10-27",
+        "views": 382,
+        "reach": 221,
+        "engagements": 24,
+        "page_views": 19,
+        "followers": 37256,
+        "new_followers": 0,
+        "unfollows": 0,
+        "reactions": 11
+      },
+      {
+        "date": "2026-10-28",
+        "views": 238,
+        "reach": 163,
+        "engagements": 4,
+        "page_views": 2,
+        "followers": 37255,
+        "new_followers": 0,
+        "unfollows": 1,
+        "reactions": 2
+      },
+      {
+        "date": "2026-10-29",
+        "views": 933,
+        "reach": 555,
+        "engagements": 45,
+        "page_views": 18,
+        "followers": 37253,
+        "new_followers": 0,
+        "unfollows": 2,
+        "reactions": 18
+      },
+      {
+        "date": "2026-10-30",
+        "views": 387,
+        "reach": 330,
+        "engagements": 36,
+        "page_views": 7,
+        "followers": 37254,
+        "new_followers": 2,
+        "unfollows": 1,
+        "reactions": 25
+      },
+      {
+        "date": "2026-10-31",
+        "views": 306,
+        "reach": 203,
+        "engagements": 12,
+        "page_views": 0,
+        "followers": 37255,
+        "new_followers": 1,
+        "unfollows": 0,
+        "reactions": 5
+      }
+    ],
+    "demographics": {
+      "country": [
+        {
+          "label": "PE",
+          "value": 9957
+        },
+        {
+          "label": "CO",
+          "value": 9924
+        },
+        {
+          "label": "MX",
+          "value": 8340
+        },
+        {
+          "label": "VE",
+          "value": 3541
+        },
+        {
+          "label": "CL",
+          "value": 1842
+        },
+        {
+          "label": "AR",
+          "value": 1646
+        },
+        {
+          "label": "US",
+          "value": 403
+        },
+        {
+          "label": "ES",
+          "value": 239
+        },
+        {
+          "label": "EC",
+          "value": 180
+        },
+        {
+          "label": "VN",
+          "value": 117
+        },
+        {
+          "label": "BR",
+          "value": 110
+        },
+        {
+          "label": "EG",
+          "value": 75
+        },
+        {
+          "label": "BO",
+          "value": 57
+        },
+        {
+          "label": "IT",
+          "value": 45
+        },
+        {
+          "label": "GT",
+          "value": 44
+        },
+        {
+          "label": "NG",
+          "value": 39
+        },
+        {
+          "label": "CA",
+          "value": 37
+        },
+        {
+          "label": "PT",
+          "value": 36
+        },
+        {
+          "label": "IQ",
+          "value": 35
+        },
+        {
+          "label": "CU",
+          "value": 34
+        },
+        {
+          "label": "TR",
+          "value": 32
+        },
+        {
+          "label": "CR",
+          "value": 30
+        },
+        {
+          "label": "IN",
+          "value": 29
+        },
+        {
+          "label": "JO",
+          "value": 27
+        },
+        {
+          "label": "ZA",
+          "value": 24
+        },
+        {
+          "label": "GB",
+          "value": 23
+        },
+        {
+          "label": "LY",
+          "value": 22
+        },
+        {
+          "label": "MA",
+          "value": 22
+        },
+        {
+          "label": "ID",
+          "value": 22
+        },
+        {
+          "label": "SY",
+          "value": 22
+        },
+        {
+          "label": "AU",
+          "value": 22
+        },
+        {
+          "label": "FR",
+          "value": 21
+        },
+        {
+          "label": "SA",
+          "value": 21
+        },
+        {
+          "label": "UY",
+          "value": 21
+        },
+        {
+          "label": "PK",
+          "value": 18
+        },
+        {
+          "label": "PL",
+          "value": 18
+        },
+        {
+          "label": "HN",
+          "value": 16
+        },
+        {
+          "label": "PY",
+          "value": 16
+        },
+        {
+          "label": "KH",
+          "value": 16
+        },
+        {
+          "label": "GR",
+          "value": 16
+        },
+        {
+          "label": "DZ",
+          "value": 15
+        },
+        {
+          "label": "BD",
+          "value": 13
+        },
+        {
+          "label": "MY",
+          "value": 13
+        },
+        {
+          "label": "RO",
+          "value": 13
+        },
+        {
+          "label": "RS",
+          "value": 12
+        }
+      ],
+      "city": [
+        {
+          "label": "Lima, Perú",
+          "value": 2892
+        },
+        {
+          "label": "Bogotá, Colombia",
+          "value": 1441
+        },
+        {
+          "label": "Ciudad de México, México",
+          "value": 696
+        },
+        {
+          "label": "Santiago de Chile, Chile",
+          "value": 634
+        },
+        {
+          "label": "Medellín, Colombia",
+          "value": 493
+        },
+        {
+          "label": "Cali, Colombia",
+          "value": 462
+        },
+        {
+          "label": "Caracas, Distrito Capital, Venezuela",
+          "value": 408
+        },
+        {
+          "label": "Barranquilla, Colombia",
+          "value": 357
+        },
+        {
+          "label": "Trujillo, Perú",
+          "value": 354
+        },
+        {
+          "label": "Cartagena de Indias, Colombia",
+          "value": 339
+        },
+        {
+          "label": "Chiclayo, Perú",
+          "value": 299
+        },
+        {
+          "label": "Maracaibo, Venezuela",
+          "value": 223
+        },
+        {
+          "label": "Cúcuta, Colombia",
+          "value": 219
+        },
+        {
+          "label": "Puebla de Zaragoza, México",
+          "value": 187
+        },
+        {
+          "label": "Piura, Peru",
+          "value": 187
+        },
+        {
+          "label": "Chimbote, Perú",
+          "value": 177
+        },
+        {
+          "label": "Cuzco, Perú",
+          "value": 167
+        },
+        {
+          "label": "Juliaca, Perú",
+          "value": 166
+        },
+        {
+          "label": "Bucaramanga, Santander, Colombia",
+          "value": 162
+        },
+        {
+          "label": "Valencia, Carabobo, Venezuela",
+          "value": 158
+        },
+        {
+          "label": "Barquisimeto, Estado Lara, Venezuela",
+          "value": 157
+        },
+        {
+          "label": "Pasto, Colombia",
+          "value": 150
+        },
+        {
+          "label": "Ecatepec de Morelos, Estado de México, México",
+          "value": 138
+        },
+        {
+          "label": "Santa Marta, Colombia",
+          "value": 137
+        },
+        {
+          "label": "Iquitos, Perú",
+          "value": 136
+        },
+        {
+          "label": "Ciudad Guayana, Estado Bolívar, Venezuela",
+          "value": 136
+        },
+        {
+          "label": "Tijuana, Península de Baja California, México",
+          "value": 134
+        },
+        {
+          "label": "Cajamarca, Perú",
+          "value": 134
+        },
+        {
+          "label": "Soledad, Colombia",
+          "value": 133
+        },
+        {
+          "label": "Pucallpa, Perú",
+          "value": 129
+        },
+        {
+          "label": "Ibagué, Colombia",
+          "value": 125
+        },
+        {
+          "label": "Castilla, Peru",
+          "value": 123
+        },
+        {
+          "label": "Callao, Perú",
+          "value": 122
+        },
+        {
+          "label": "Villavicencio, Meta, Colombia",
+          "value": 121
+        },
+        {
+          "label": "Popayán, Colombia",
+          "value": 121
+        },
+        {
+          "label": "Ciudad Juárez, México",
+          "value": 121
+        },
+        {
+          "label": "Ayacucho, Perú",
+          "value": 120
+        },
+        {
+          "label": "Valledupar, Colombia",
+          "value": 119
+        },
+        {
+          "label": "Arequipa, Perú",
+          "value": 114
+        },
+        {
+          "label": "San Luis Potosí, México",
+          "value": 113
+        },
+        {
+          "label": "Sullana, Perú",
+          "value": 111
+        },
+        {
+          "label": "León, México",
+          "value": 110
+        },
+        {
+          "label": "Tacna, Perú",
+          "value": 110
+        },
+        {
+          "label": "Guadalajara, Jalisco, México",
+          "value": 110
+        },
+        {
+          "label": "Maracay, Aragua, Venezuela",
+          "value": 109
+        }
+      ]
+    },
+    "posts_api": [],
+    "posts_api_available": false,
+    "posts_api_note": "(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-permissions#manage-pages and https://developers.facebook.com/docs/apps/review/feature#reference-PAGES_ACCESS for details."
+  },
+  "metricool": {
+    "imported_files": [],
+    "ig_stories": [],
+    "ig_followers_override": null,
+    "fb_posts": [],
+    "fb_reels": [],
+    "fb_stories": [],
+    "third_party_shared": []
+  }
+}
