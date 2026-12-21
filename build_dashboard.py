@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
 build_dashboard.py — Compilador del Dashboard Ejecutivo Orgánico para baslac Latam.
+Tema claro de alto contraste + botón de exportación a PDF (@media print A4 horizontal).
 Lee todos los snapshots mensuales congelados en data/months/*.json y las notas estratégicas
 en data/notes/*.json, copia assets/ a dist/assets/ y genera dist/index.html 100% estático
 (0 gasto de tokens de IA y $0 hosting en GitHub Pages).
@@ -73,49 +74,51 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
   <style>
     :root {
-      --bg: #0a1016;
-      --bg-elev: #111922;
-      --card: #15202b;
-      --card-hover: #1a2735;
-      --border: #22303f;
-      --border-soft: rgba(255,255,255,0.06);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
+      --bg: #ffffff;
+      --bg-elev: #f8fafc;
+      --card: #ffffff;
+      --card-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --border-soft: #f1f5f9;
+      --text: #0f172a;
+      --text-body: #1e293b;
+      --muted: #475569;
       --dim: #64748b;
       --brand: #0089cf;
-      --brand-light: #38bdf8;
-      --brand-glow: rgba(0, 137, 207, 0.16);
-      --ig: #e1306c;
-      --ig-soft: rgba(225, 48, 108, 0.14);
+      --brand-dark: #00669e;
+      --brand-soft: #e0f2fe;
+      --ig: #d62976;
+      --ig-soft: #fce7f3;
       --fb: #1877f2;
-      --fb-soft: rgba(24, 119, 242, 0.14);
-      --pos: #10b981;
-      --pos-bg: rgba(16, 185, 129, 0.14);
-      --neg: #f43f5e;
-      --neg-bg: rgba(244, 63, 94, 0.14);
-      --warn: #f59e0b;
-      --warn-bg: rgba(245, 158, 11, 0.14);
+      --fb-soft: #dbeafe;
+      --pos: #047857;
+      --pos-bg: #d1fae5;
+      --neg: #be123c;
+      --neg-bg: #ffe4e6;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
       --radius: 14px;
       --radius-sm: 10px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.07);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: radial-gradient(circle at 12% 0%, rgba(0,137,207,0.12), transparent 38%),
-                  radial-gradient(circle at 88% 8%, rgba(225,48,108,0.07), transparent 32%),
-                  var(--bg);
+      background: var(--bg);
       color: var(--text);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
-    a { color: var(--brand-light); text-decoration: none; }
+    a { color: var(--brand-dark); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
     /* Header */
     .topbar {
-      background: rgba(10, 16, 22, 0.92);
+      background: #ffffff;
       border-bottom: 1px solid var(--border);
       padding: 16px 24px;
     }
@@ -134,27 +137,30 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       gap: 14px;
     }
     .brand-logo-wrap {
-      background: #ffffff;
-      border-radius: 10px;
-      padding: 6px 12px;
       display: flex;
       align-items: center;
-      box-shadow: 0 2px 10px rgba(0, 137, 207, 0.25);
+      padding: 2px 4px;
     }
     .brand-logo-wrap img {
-      height: 34px;
+      height: 40px;
       width: auto;
       display: block;
     }
     .brand-title h1 {
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-weight: 800;
       letter-spacing: -0.02em;
-      color: #fff;
+      color: var(--text);
     }
     .brand-title p {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--muted);
+    }
+    .header-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
     }
     .status-pills {
       display: flex;
@@ -180,26 +186,41 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       background: var(--dim);
     }
     .pill.ok {
-      border-color: rgba(16, 185, 129, 0.35);
-      background: rgba(16, 185, 129, 0.1);
-      color: #6ee7b7;
+      border-color: #a7f3d0;
+      background: #ecfdf5;
+      color: #065f46;
     }
-    .pill.ok .dot { background: var(--pos); box-shadow: 0 0 8px var(--pos); }
+    .pill.ok .dot { background: #10b981; }
     .pill.partial {
-      border-color: rgba(245, 158, 11, 0.35);
-      background: rgba(245, 158, 11, 0.1);
-      color: #fcd34d;
+      border-color: #fde68a;
+      background: #fffbeb;
+      color: #92400e;
     }
-    .pill.partial .dot { background: var(--warn); }
+    .pill.partial .dot { background: #f59e0b; }
+
+    /* Print-only period summary */
+    .print-meta {
+      display: none;
+      max-width: 1380px;
+      margin: 10px auto 0;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #0f172a;
+    }
 
     /* Sticky Control Bar */
     .sticky-bar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(17, 25, 34, 0.94);
-      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
       padding: 10px 24px;
     }
     .sticky-inner {
@@ -221,22 +242,22 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--bg);
-      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      border: 1px solid var(--border-strong);
       border-radius: 10px;
       padding: 6px 12px;
       font-size: 0.82rem;
     }
     .ctrl-group label {
       color: var(--muted);
-      font-weight: 600;
-      font-size: 0.76rem;
+      font-weight: 700;
+      font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
     select {
       background: transparent;
-      color: #fff;
+      color: var(--text);
       border: none;
       font-family: inherit;
       font-size: 0.85rem;
@@ -245,7 +266,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       cursor: pointer;
       padding-right: 6px;
     }
-    select option { background: #15202b; color: #f1f5f9; }
+    select option { background: #ffffff; color: #0f172a; }
     .toggle-btn {
       display: inline-flex;
       align-items: center;
@@ -259,32 +280,67 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     .toggle-btn input { accent-color: var(--brand); width: 15px; height: 15px; cursor: pointer; }
     .period-badge {
       font-size: 0.76rem;
-      color: var(--brand-light);
-      background: var(--brand-glow);
-      border: 1px solid rgba(0, 137, 207, 0.3);
+      color: var(--brand-dark);
+      background: var(--brand-soft);
+      border: 1px solid #bae6fd;
       padding: 5px 10px;
       border-radius: 8px;
-      font-weight: 600;
+      font-weight: 700;
+    }
+    .right-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
     .nav-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 4px;
     }
     .nav-links a {
       font-size: 0.78rem;
       font-weight: 600;
       color: var(--muted);
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 8px;
       border: 1px solid transparent;
       transition: all 0.15s;
     }
     .nav-links a:hover {
-      color: #fff;
-      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      background: #f1f5f9;
       border-color: var(--border);
       text-decoration: none;
+    }
+    .btn-pdf {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--brand);
+      color: #ffffff;
+      border: 1px solid var(--brand-dark);
+      border-radius: 9px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0, 137, 207, 0.22);
+      transition: background 0.15s, transform 0.1s;
+    }
+    .btn-pdf:hover {
+      background: var(--brand-dark);
+      transform: translateY(-1px);
+    }
+    .btn-pdf svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     /* Main Layout */
@@ -305,7 +361,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       gap: 12px;
       margin-bottom: 18px;
       padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 2px solid var(--border);
     }
     .section-title {
       display: flex;
@@ -313,19 +369,20 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       gap: 10px;
     }
     .section-badge {
-      width: 10px;
+      width: 8px;
       height: 26px;
       border-radius: 4px;
       background: var(--brand);
     }
     .section-badge.ig { background: linear-gradient(180deg, #f58529, #dd2a7b, #8134af); }
     .section-badge.fb { background: var(--fb); }
-    .section-badge.geo { background: #10b981; }
-    .section-badge.strat { background: #f59e0b; }
+    .section-badge.geo { background: #059669; }
+    .section-badge.strat { background: #d97706; }
     .section-title h2 {
       font-size: 1.28rem;
       font-weight: 800;
       letter-spacing: -0.02em;
+      color: var(--text);
     }
     .section-sub {
       font-size: 0.82rem;
@@ -344,13 +401,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px 20px;
-      transition: border-color 0.15s;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
-    .card:hover { border-color: #2f4358; }
+    .card:hover { border-color: var(--border-strong); }
     .card-title {
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 700;
-      color: #e2e8f0;
+      color: var(--text);
       margin-bottom: 14px;
       display: flex;
       align-items: center;
@@ -359,10 +417,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
     .card-title span.tag {
       font-size: 0.7rem;
-      font-weight: 600;
+      font-weight: 700;
       padding: 3px 8px;
       border-radius: 6px;
-      background: rgba(255,255,255,0.06);
+      background: #f1f5f9;
+      border: 1px solid var(--border);
       color: var(--muted);
     }
 
@@ -377,20 +436,20 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       gap: 8px;
       position: relative;
       overflow: hidden;
+      box-shadow: var(--shadow);
     }
     .kpi-card::before {
       content: '';
       position: absolute;
       top: 0; left: 0; right: 0;
-      height: 3px;
+      height: 3.5px;
       background: var(--brand);
-      opacity: 0.7;
     }
     .kpi-card.ig::before { background: linear-gradient(90deg, #f58529, #dd2a7b, #8134af); }
     .kpi-card.fb::before { background: var(--fb); }
     .kpi-label {
-      font-size: 0.76rem;
-      font-weight: 600;
+      font-size: 0.75rem;
+      font-weight: 700;
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -406,13 +465,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       font-size: 1.72rem;
       font-weight: 800;
       letter-spacing: -0.03em;
-      color: #fff;
+      color: var(--text);
       font-variant-numeric: tabular-nums;
     }
     .kpi-meta {
-      font-size: 0.76rem;
+      font-size: 0.77rem;
       color: var(--muted);
-      line-height: 1.35;
+      line-height: 1.38;
     }
     .delta {
       display: inline-flex;
@@ -424,27 +483,22 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       border-radius: 999px;
       font-variant-numeric: tabular-nums;
     }
-    .delta.up { color: #34d399; background: var(--pos-bg); }
-    .delta.down { color: #fb7185; background: var(--neg-bg); }
-    .delta.flat { color: var(--muted); background: rgba(255,255,255,0.06); }
+    .delta.up { color: var(--pos); background: var(--pos-bg); }
+    .delta.down { color: var(--neg); background: var(--neg-bg); }
+    .delta.flat { color: var(--muted); background: #f1f5f9; }
 
     /* Callout */
     .callout {
       margin-top: 14px;
-      padding: 13px 16px;
+      padding: 14px 16px;
       border-radius: var(--radius-sm);
-      border: 1px solid rgba(0, 137, 207, 0.35);
-      background: rgba(0, 137, 207, 0.09);
-      font-size: 0.83rem;
-      color: #dbeafe;
+      border: 1px solid #bae6fd;
+      background: #f0f9ff;
+      font-size: 0.84rem;
+      color: #0c4a6e;
       display: flex;
       gap: 10px;
       align-items: flex-start;
-    }
-    .callout.warn {
-      border-color: rgba(245, 158, 11, 0.35);
-      background: rgba(245, 158, 11, 0.09);
-      color: #fef3c7;
     }
 
     /* Breakdown Bars */
@@ -453,25 +507,25 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     .bar-meta {
       display: flex;
       justify-content: space-between;
-      font-size: 0.8rem;
+      font-size: 0.81rem;
       gap: 8px;
     }
-    .bar-name { font-weight: 600; color: #e2e8f0; }
-    .bar-num { color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 600; }
+    .bar-name { font-weight: 600; color: var(--text); }
+    .bar-num { color: var(--text-body); font-variant-numeric: tabular-nums; font-weight: 700; }
     .bar-track {
       height: 8px;
       border-radius: 999px;
-      background: rgba(255,255,255,0.07);
+      background: #e2e8f0;
       overflow: hidden;
     }
     .bar-fill {
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--brand), var(--brand-light));
+      background: linear-gradient(90deg, var(--brand), #38bdf8);
     }
     .bar-fill.ig { background: linear-gradient(90deg, #dd2a7b, #f58529); }
-    .bar-fill.fb { background: linear-gradient(90deg, #1877f2, #60a5fa); }
-    .bar-fill.em { background: linear-gradient(90deg, #059669, #34d399); }
+    .bar-fill.fb { background: linear-gradient(90deg, #1877f2, #3b82f6); }
+    .bar-fill.em { background: linear-gradient(90deg, #059669, #10b981); }
 
     /* Charts */
     .chart-box { position: relative; height: 260px; width: 100%; }
@@ -482,23 +536,24 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 14px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
     .post-card {
-      background: var(--bg-elev);
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.15s, border-color 0.15s;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
     }
-    .post-card:hover { transform: translateY(-2px); border-color: var(--brand); }
-    .post-card.low { border-color: rgba(244, 63, 94, 0.35); }
+    .post-card:hover { transform: translateY(-2px); border-color: var(--brand); box-shadow: var(--shadow-md); }
+    .post-card.low { border-color: #fecdd3; }
     .post-thumb-lg {
       position: relative;
       aspect-ratio: 4/3;
-      background: #0d141c;
+      background: #f1f5f9;
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -518,12 +573,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       border-radius: 999px;
       font-size: 0.72rem;
       font-weight: 800;
-      background: rgba(10, 16, 22, 0.88);
-      border: 1px solid rgba(255,255,255,0.18);
-      color: #fff;
+      background: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.28);
     }
-    .rank-badge.gold { background: rgba(0, 137, 207, 0.92); border-color: #38bdf8; }
-    .rank-badge.low { background: rgba(244, 63, 94, 0.9); border-color: #fda4af; }
+    .rank-badge.gold { background: var(--brand); }
+    .rank-badge.low { background: #e11d48; }
     .post-body {
       padding: 13px 14px;
       display: flex;
@@ -532,14 +587,16 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       flex: 1;
     }
     .post-date {
-      font-size: 0.72rem;
+      font-size: 0.73rem;
       color: var(--muted);
+      font-weight: 600;
       display: flex;
       justify-content: space-between;
+      align-items: center;
     }
     .post-caption {
       font-size: 0.8rem;
-      color: #e2e8f0;
+      color: var(--text-body);
       display: -webkit-box;
       -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
@@ -549,7 +606,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     .post-stats {
       margin-top: auto;
       padding-top: 8px;
-      border-top: 1px solid var(--border-soft);
+      border-top: 1px solid var(--border);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
@@ -557,20 +614,21 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
     .post-stats div strong {
       display: block;
-      font-size: 0.88rem;
-      color: #fff;
+      font-size: 0.9rem;
+      color: var(--text);
       font-variant-numeric: tabular-nums;
     }
     .post-stats div span {
       font-size: 0.68rem;
       color: var(--dim);
+      font-weight: 600;
       text-transform: uppercase;
     }
 
     /* Tables */
     .table-wrap {
       overflow-x: auto;
-      margin-top: 12px;
+      margin-top: 10px;
     }
     table {
       width: 100%;
@@ -581,25 +639,28 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       text-align: left;
       padding: 10px 10px;
       font-size: 0.71rem;
+      font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--muted);
-      border-bottom: 1px solid var(--border);
+      background: #f8fafc;
+      border-bottom: 1.5px solid var(--border);
       white-space: nowrap;
     }
     td {
       padding: 10px 10px;
-      border-bottom: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border);
       vertical-align: middle;
+      color: var(--text-body);
       font-variant-numeric: tabular-nums;
     }
-    tr:hover td { background: rgba(255,255,255,0.025); }
+    tr:hover td { background: #f8fafc; }
     th.num, td.num { text-align: right; }
     .cell-post {
       display: flex;
       align-items: center;
       gap: 11px;
-      min-width: 240px;
+      min-width: 230px;
       max-width: 380px;
     }
     .thumb-sm {
@@ -609,7 +670,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       object-fit: cover;
       flex-shrink: 0;
       border: 1px solid var(--border);
-      background: #0d141c;
+      background: #f1f5f9;
     }
     .thumb-fallback {
       width: 44px;
@@ -621,9 +682,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       justify-content: center;
       font-size: 0.65rem;
       font-weight: 800;
-      color: var(--brand-light);
-      background: var(--brand-glow);
-      border: 1px solid rgba(0,137,207,0.35);
+      color: var(--brand-dark);
+      background: var(--brand-soft);
+      border: 1px solid #bae6fd;
       text-transform: uppercase;
     }
     .thumb-fallback.lg {
@@ -637,8 +698,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      color: #e2e8f0;
-      font-size: 0.79rem;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.8rem;
     }
     .type-chip {
       display: inline-block;
@@ -646,13 +708,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       border-radius: 6px;
       font-size: 0.69rem;
       font-weight: 700;
-      background: rgba(255,255,255,0.07);
-      color: #cbd5e1;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid var(--border);
       text-transform: uppercase;
     }
-    .type-chip.reel { background: var(--ig-soft); color: #f472b6; }
-    .type-chip.album { background: var(--brand-glow); color: var(--brand-light); }
-    .type-chip.video { background: rgba(139, 92, 246, 0.18); color: #c4b5fd; }
+    .type-chip.reel { background: var(--ig-soft); color: #be185d; border-color: #fbcfe8; }
+    .type-chip.album { background: var(--brand-soft); color: var(--brand-dark); border-color: #bae6fd; }
+    .type-chip.video { background: #ede9fe; color: #6d28d9; border-color: #ddd6fe; }
 
     /* Story highlight & FB story strip */
     .story-hero {
@@ -660,19 +723,20 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       grid-template-columns: 160px 1fr;
       gap: 18px;
       align-items: center;
-      background: linear-gradient(135deg, rgba(225,48,108,0.12), rgba(0,137,207,0.08));
-      border: 1px solid rgba(225,48,108,0.3);
+      background: linear-gradient(135deg, #fdf2f8, #f0f9ff);
+      border: 1px solid #fbcfe8;
       border-radius: var(--radius);
       padding: 16px;
       margin-bottom: 16px;
+      box-shadow: var(--shadow);
     }
     .story-hero-img {
       width: 160px;
       height: 220px;
       border-radius: 12px;
       overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.14);
-      background: #0d141c;
+      border: 1px solid var(--border-strong);
+      background: #f1f5f9;
     }
     .story-hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .story-strip {
@@ -690,20 +754,21 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
     .story-tile-media {
       aspect-ratio: 9/14;
-      background: #0d141c;
+      background: #f1f5f9;
       overflow: hidden;
     }
     .story-tile-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .story-tile-foot {
       padding: 5px 4px;
-      font-size: 0.67rem;
+      font-size: 0.68rem;
       color: var(--muted);
     }
 
     /* Conclusions & Strategy */
     .headline-banner {
-      background: linear-gradient(135deg, rgba(0,137,207,0.18), rgba(16,185,129,0.1));
-      border: 1px solid rgba(0,137,207,0.4);
+      background: linear-gradient(135deg, #f0f9ff, #ecfdf5);
+      border: 1px solid #bae6fd;
+      border-left: 5px solid var(--brand);
       border-radius: var(--radius);
       padding: 18px 22px;
       margin-bottom: 18px;
@@ -713,24 +778,24 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--brand-light);
+      color: var(--brand-dark);
       margin-bottom: 4px;
     }
     .headline-banner h3 {
       font-size: 1.12rem;
       font-weight: 800;
-      color: #fff;
+      color: var(--text);
       line-height: 1.35;
     }
     .summary-card h4 {
-      font-size: 0.92rem;
+      font-size: 0.93rem;
       font-weight: 700;
-      color: #fff;
+      color: var(--text);
       margin-bottom: 8px;
     }
     .summary-card p {
       font-size: 0.83rem;
-      color: #cbd5e1;
+      color: var(--text-body);
       line-height: 1.55;
     }
     .bullet-list {
@@ -741,7 +806,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
     .bullet-list li {
       font-size: 0.83rem;
-      color: #cbd5e1;
+      color: var(--text-body);
       padding-left: 16px;
       position: relative;
       line-height: 1.5;
@@ -750,7 +815,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       content: '▸';
       position: absolute;
       left: 0;
-      color: var(--brand-light);
+      color: var(--brand);
       font-weight: 700;
     }
     .action-card {
@@ -772,26 +837,26 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       padding: 2px 8px;
       border-radius: 999px;
     }
-    .prio.alta { background: rgba(244,63,94,0.18); color: #fda4af; border: 1px solid rgba(244,63,94,0.35); }
-    .prio.media { background: rgba(0,137,207,0.18); color: #7dd3fc; border: 1px solid rgba(0,137,207,0.35); }
-    .action-card h4 { font-size: 0.9rem; font-weight: 700; color: #fff; }
-    .action-card p { font-size: 0.81rem; color: var(--muted); line-height: 1.5; }
+    .prio.alta { background: #ffe4e6; color: #be123c; border: 1px solid #fecdd3; }
+    .prio.media { background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; }
+    .action-card h4 { font-size: 0.9rem; font-weight: 700; color: var(--text); }
+    .action-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
 
     .empty-box {
       padding: 22px;
       text-align: center;
       color: var(--muted);
       font-size: 0.84rem;
-      border: 1px dashed var(--border);
+      border: 1px dashed var(--border-strong);
       border-radius: var(--radius-sm);
-      background: rgba(255,255,255,0.015);
+      background: var(--bg-elev);
     }
 
     /* Footer */
     footer {
       border-top: 1px solid var(--border);
       background: var(--bg-elev);
-      padding: 26px 24px;
+      padding: 24px 24px;
     }
     .footer-inner {
       max-width: 1380px;
@@ -807,10 +872,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       align-items: center;
       gap: 12px;
       font-size: 0.82rem;
+      font-weight: 600;
       color: var(--muted);
     }
     .footer-agency img { height: 24px; width: auto; display: block; }
-    .footer-note { font-size: 0.76rem; color: var(--dim); }
+    .footer-note { font-size: 0.77rem; color: var(--dim); }
 
     /* Responsive */
     @media (max-width: 1120px) {
@@ -822,6 +888,64 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       .story-hero { grid-template-columns: 1fr; }
       .story-hero-img { width: 100%; height: 220px; }
       .topbar, .sticky-bar, .container { padding-left: 14px; padding-right: 14px; }
+    }
+
+    /* Print / PDF Stylesheet */
+    @page {
+      size: A4 landscape;
+      margin: 10mm;
+    }
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 11px;
+      }
+      .sticky-bar, .no-print {
+        display: none !important;
+      }
+      .print-meta {
+        display: block !important;
+      }
+      .topbar {
+        padding: 8px 0 12px !important;
+        border-bottom: 2px solid #cbd5e1 !important;
+      }
+      .container {
+        max-width: 100% !important;
+        padding: 14px 0 10px !important;
+      }
+      section {
+        margin-bottom: 22px !important;
+        break-before: auto;
+      }
+      #instagram, #historias, #facebook, #audiencia, #conclusiones {
+        page-break-before: always;
+        break-before: page;
+      }
+      .card, .kpi-card, .post-card, .story-hero, .action-card, .headline-banner, .callout, tr {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        box-shadow: none !important;
+      }
+      .kpi-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 10px !important; }
+      .kpi-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 10px !important; }
+      .top-posts-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 10px !important; }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 10px !important; }
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px !important; }
+      .grid-12 { grid-template-columns: 7fr 5fr !important; gap: 12px !important; }
+      .chart-box { height: 210px !important; }
+      .chart-box.sm { height: 180px !important; }
+      footer {
+        margin-top: 14px;
+        padding: 12px 0 !important;
+        background: #ffffff !important;
+      }
+      a { color: #0f172a !important; text-decoration: none !important; }
     }
   </style>
 </head>
@@ -838,8 +962,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           <p>Instagram (@baslac.latinoamerica) &amp; Facebook (@baslaclatam) · Cortes Mensuales Comparativos</p>
         </div>
       </div>
-      <div class="status-pills" id="statusPills"></div>
+      <div class="header-right">
+        <div class="status-pills" id="statusPills"></div>
+      </div>
     </div>
+    <div class="print-meta" id="printMeta">—</div>
   </header>
 
   <div class="sticky-bar">
@@ -858,14 +985,20 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         </div>
         <span class="period-badge" id="periodBadge">—</span>
       </div>
-      <nav class="nav-links">
-        <a href="#resumen">Resumen</a>
-        <a href="#instagram">Instagram</a>
-        <a href="#historias">Historias IG</a>
-        <a href="#facebook">Facebook</a>
-        <a href="#audiencia">Audiencia Latam</a>
-        <a href="#conclusiones">Conclusiones</a>
-      </nav>
+      <div class="right-actions">
+        <nav class="nav-links">
+          <a href="#resumen">Resumen</a>
+          <a href="#instagram">Instagram</a>
+          <a href="#historias">Historias IG</a>
+          <a href="#facebook">Facebook</a>
+          <a href="#audiencia">Audiencia</a>
+          <a href="#conclusiones">Conclusiones</a>
+        </nav>
+        <button type="button" class="btn-pdf no-print" id="btnDownloadPdf" title="Guardar este reporte como PDF (A4 horizontal)">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Descargar PDF
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1058,7 +1191,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <div class="footer-inner">
       <div class="footer-agency">
         <span>Desarrollado por</span>
-        <img src="assets/freehub-logo-white.png" alt="Freehub" />
+        <img src="assets/freehub-logo-color.png" alt="Freehub" />
       </div>
       <div class="footer-note" id="footerNote">Datos 100% orgánicos · Fuente: Meta Graph API + Metricool CSV</div>
     </div>
@@ -1090,6 +1223,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       CAROUSEL_CONTAINER: 'Carruseles',
       AD: 'Otros / Promocionados'
     };
+
+    const AXIS_TEXT = '#475569';
+    const GRID_COLOR = 'rgba(15, 23, 42, 0.08)';
+    const LEGEND_COLOR = '#1e293b';
 
     const charts = {};
 
@@ -1197,20 +1334,20 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         data: {
           labels,
           datasets: [
-            { label: 'Vistas Instagram', data: igViews, backgroundColor: 'rgba(225, 48, 108, 0.8)', borderRadius: 6, yAxisID: 'y' },
-            { label: 'Vistas Facebook', data: fbViews, backgroundColor: 'rgba(24, 119, 242, 0.8)', borderRadius: 6, yAxisID: 'y' },
-            { label: 'Interacciones Totales', data: totInter, type: 'line', borderColor: '#38bdf8', backgroundColor: '#38bdf8', tension: 0.3, borderWidth: 3, pointRadius: 5, yAxisID: 'y1' }
+            { label: 'Vistas Instagram', data: igViews, backgroundColor: 'rgba(214, 41, 118, 0.85)', borderRadius: 6, yAxisID: 'y' },
+            { label: 'Vistas Facebook', data: fbViews, backgroundColor: 'rgba(24, 119, 242, 0.85)', borderRadius: 6, yAxisID: 'y' },
+            { label: 'Interacciones Totales', data: totInter, type: 'line', borderColor: '#0089cf', backgroundColor: '#0089cf', tension: 0.3, borderWidth: 3, pointRadius: 5, yAxisID: 'y1' }
           ]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
           interaction: { mode: 'index', intersect: false },
-          plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 11 } } } },
+          plugins: { legend: { labels: { color: LEGEND_COLOR, font: { size: 11, weight: '600' } } } },
           scales: {
-            x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.04)' } },
-            y: { position: 'left', ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.06)' }, title: { display: true, text: 'Visualizaciones', color: '#64748b', font: { size: 11 } } },
-            y1: { position: 'right', ticks: { color: '#38bdf8' }, grid: { drawOnChartArea: false }, title: { display: true, text: 'Interacciones', color: '#38bdf8', font: { size: 11 } } }
+            x: { ticks: { color: AXIS_TEXT }, grid: { color: 'rgba(15,23,42,0.04)' } },
+            y: { position: 'left', ticks: { color: AXIS_TEXT }, grid: { color: GRID_COLOR }, title: { display: true, text: 'Visualizaciones', color: AXIS_TEXT, font: { size: 11, weight: '600' } } },
+            y1: { position: 'right', ticks: { color: '#00669e' }, grid: { drawOnChartArea: false }, title: { display: true, text: 'Interacciones', color: '#00669e', font: { size: 11, weight: '600' } } }
           }
         }
       });
@@ -1229,9 +1366,10 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       const pIg = prev ? prev.instagram : null;
       const pFb = prev ? prev.facebook : null;
 
-      // Period badge & status pills
+      const periodTxt = `${fmtMonth(mKey)} (${cur.start_date} al ${cur.end_date})` + (prev ? `  ·  Comparado contra ${fmtMonth(cKey)}` : '');
       document.getElementById('periodBadge').textContent =
         `${cur.start_date} al ${cur.end_date}` + (prev ? `  vs.  ${fmtMonth(cKey)}` : '');
+      document.getElementById('printMeta').textContent = `Período del reporte: ${periodTxt}`;
 
       const hasCsv = (mc.imported_files || []).length > 0;
       document.getElementById('statusPills').innerHTML = `
@@ -1254,9 +1392,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       const netTotal = (ig.summary.net_followers || 0) + (fb.summary.followers_net || 0);
       const prevNetTotal = prev ? ((pIg.summary.net_followers || 0) + (pFb.summary.followers_net || 0)) : null;
 
-      document.getElementById('resumenSub').textContent =
-        `Período analizado: ${fmtMonth(mKey)} (${cur.start_date} al ${cur.end_date})` +
-        (prev ? ` · Comparado contra ${fmtMonth(cKey)}` : '');
+      document.getElementById('resumenSub').textContent = `Período analizado: ${periodTxt}`;
 
       document.getElementById('blendedKpis').innerHTML = [
         kpiCard('Visualizaciones Totales (IG + FB)', fmtNum(curViews), `IG: ${fmtNum(ig.summary.views)} · FB: ${fmtNum(fb.summary.views)}`, deltaBadge(curViews, prevViews)),
@@ -1278,7 +1414,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         kpiCard('Volumen Publicado', `${ig.summary.posts_count} posts`, `${ig.summary.reels_count} Reels propios · ${igStoriesCount > 0 ? igStoriesCount + ' historias (CSV)' : 'Historias sin CSV'}`, '', 'ig')
       ].join('');
 
-      // Smart callout if Reels views >> own reels
       const reelViews = (ig.breakdowns.views_by_type || {}).REEL || 0;
       const calloutEl = document.getElementById('igCallout');
       if (reelViews > 5000 && ig.summary.reels_count === 0) {
@@ -1294,7 +1429,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         calloutEl.innerHTML = '';
       }
 
-      // Views by content type
       const vbt = ig.breakdowns.views_by_type || {};
       const typeItems = Object.entries(vbt)
         .filter(([k, v]) => v > 0 && k !== 'AD')
@@ -1302,7 +1436,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         .sort((a, b) => b.value - a.value);
       renderBarList('igViewsByType', typeItems, 'ig');
 
-      // Followers vs Non-followers chart
       const vbf = ig.breakdowns.views_by_follow || {};
       destroyChart('igFollowType');
       charts.igFollowType = new Chart(document.getElementById('chartIgFollowType'), {
@@ -1311,8 +1444,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           labels: ['No Seguidores', 'Seguidores'],
           datasets: [{
             data: [vbf.NON_FOLLOWER || 0, vbf.FOLLOWER || 0],
-            backgroundColor: ['#0089cf', '#e1306c'],
-            borderColor: '#15202b',
+            backgroundColor: ['#0089cf', '#d62976'],
+            borderColor: '#ffffff',
             borderWidth: 3
           }]
         },
@@ -1321,12 +1454,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           maintainAspectRatio: false,
           cutout: '64%',
           plugins: {
-            legend: { position: 'bottom', labels: { color: '#cbd5e1', font: { size: 12 }, padding: 14 } }
+            legend: { position: 'bottom', labels: { color: LEGEND_COLOR, font: { size: 12, weight: '600' }, padding: 14 } }
           }
         }
       });
 
-      // Interactions breakdown
       renderBarList('igInteractionsBreakdown', [
         { label: 'Me gusta (Likes)', value: ig.summary.likes || 0 },
         { label: 'Guardados', value: ig.summary.saves || 0 },
@@ -1334,7 +1466,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         { label: 'Comentarios', value: ig.summary.comments || 0 }
       ].sort((a, b) => b.value - a.value), 'em');
 
-      // IG Daily Reach Chart
       destroyChart('igDaily');
       charts.igDaily = new Chart(document.getElementById('chartIgDaily'), {
         type: 'line',
@@ -1343,8 +1474,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           datasets: [{
             label: 'Alcance diario (cuentas)',
             data: (ig.daily_reach || []).map(d => d.value),
-            borderColor: '#e1306c',
-            backgroundColor: 'rgba(225, 48, 108, 0.14)',
+            borderColor: '#d62976',
+            backgroundColor: 'rgba(214, 41, 118, 0.12)',
             fill: true,
             tension: 0.32,
             borderWidth: 2.5,
@@ -1356,13 +1487,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           maintainAspectRatio: false,
           plugins: { legend: { display: false } },
           scales: {
-            x: { ticks: { color: '#94a3b8', maxRotation: 0 }, grid: { color: 'rgba(255,255,255,0.04)' } },
-            y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.06)' } }
+            x: { ticks: { color: AXIS_TEXT, maxRotation: 0 }, grid: { color: 'rgba(15,23,42,0.04)' } },
+            y: { ticks: { color: AXIS_TEXT }, grid: { color: GRID_COLOR } }
           }
         }
       });
 
-      // IG Top 3 + Lowest Reach Cards
       const posts = ig.posts || [];
       const top3 = posts.slice(0, 3);
       const lowest = posts.length >= 4 ? posts[posts.length - 1] : null;
@@ -1392,7 +1522,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           </a>`;
       }).join('') : `<div class="empty-box" style="grid-column:1/-1;">No se encontraron publicaciones propias en ${fmtMonth(mKey)}.</div>`;
 
-      // IG Full Posts Table
       document.getElementById('igPostsCountTag').textContent = `${posts.length} publicaciones`;
       document.getElementById('igPostsTable').innerHTML = posts.length ? `
         <table>
@@ -1429,12 +1558,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                 <td class="num">${fmtNum(p.saves)}</td>
                 <td class="num">${fmtNum(p.shares)}</td>
                 <td class="num"><strong>${fmtNum(p.interactions)}</strong></td>
-                <td class="num" style="color:var(--brand-light);font-weight:700;">${fmtPct(p.engagement_rate)}</td>
+                <td class="num" style="color:var(--brand-dark);font-weight:700;">${fmtPct(p.engagement_rate)}</td>
               </tr>`).join('')}
           </tbody>
         </table>` : `<div class="empty-box">Sin publicaciones propias registradas en este mes.</div>`;
 
-      // 2B. IG STORIES (Metricool CSV)
+      // 2B. IG STORIES
       const stories = mc.ig_stories || [];
       const stContainer = document.getElementById('igStoriesContainer');
       if (stories.length) {
@@ -1456,13 +1585,13 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             <div class="story-hero-img">${thumbHtml(bestSt.thumb, bestSt.type, 'lg')}</div>
             <div>
               <span class="type-chip reel" style="margin-bottom:8px;">★ Historia con Mayor Alcance del Mes</span>
-              <h3 style="font-size:1.1rem;margin-bottom:6px;color:#fff;">${esc(bestSt.caption)}</h3>
+              <h3 style="font-size:1.1rem;margin-bottom:6px;color:var(--text);">${esc(bestSt.caption)}</h3>
               <p style="font-size:0.82rem;color:var(--muted);margin-bottom:14px;">Publicada el ${esc(bestSt.date)} · Formato ${esc(bestSt.type)}</p>
               <div class="kpi-grid-4">
-                <div class="card" style="padding:10px 12px;"><div class="kpi-label">Alcance</div><div style="font-size:1.25rem;font-weight:800;">${fmtNum(bestSt.reach)}</div></div>
-                <div class="card" style="padding:10px 12px;"><div class="kpi-label">Impresiones</div><div style="font-size:1.25rem;font-weight:800;">${fmtNum(bestSt.impressions)}</div></div>
-                <div class="card" style="padding:10px 12px;"><div class="kpi-label">Retención</div><div style="font-size:1.25rem;font-weight:800;color:#34d399;">${fmtPct(bestSt.retention_pct, 1)}</div></div>
-                <div class="card" style="padding:10px 12px;"><div class="kpi-label">Toques atrás</div><div style="font-size:1.25rem;font-weight:800;">${fmtNum(bestSt.taps_back)}</div></div>
+                <div class="card" style="padding:10px 12px;"><div class="kpi-label">Alcance</div><div style="font-size:1.25rem;font-weight:800;color:var(--text);">${fmtNum(bestSt.reach)}</div></div>
+                <div class="card" style="padding:10px 12px;"><div class="kpi-label">Impresiones</div><div style="font-size:1.25rem;font-weight:800;color:var(--text);">${fmtNum(bestSt.impressions)}</div></div>
+                <div class="card" style="padding:10px 12px;"><div class="kpi-label">Retención</div><div style="font-size:1.25rem;font-weight:800;color:var(--pos);">${fmtPct(bestSt.retention_pct, 1)}</div></div>
+                <div class="card" style="padding:10px 12px;"><div class="kpi-label">Toques atrás</div><div style="font-size:1.25rem;font-weight:800;color:var(--text);">${fmtNum(bestSt.taps_back)}</div></div>
               </div>
             </div>
           </div>
@@ -1500,7 +1629,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                       <td style="white-space:nowrap;color:var(--muted);">${esc(st.date)}</td>
                       <td class="num"><strong>${fmtNum(st.reach)}</strong></td>
                       <td class="num">${fmtNum(st.impressions)}</td>
-                      <td class="num" style="color:${(st.retention_pct || 0) >= 85 ? '#34d399' : '#fcd34d'};font-weight:700;">${fmtPct(st.retention_pct, 1)}</td>
+                      <td class="num" style="color:${(st.retention_pct || 0) >= 85 ? 'var(--pos)' : 'var(--warn)'};font-weight:700;">${fmtPct(st.retention_pct, 1)}</td>
                       <td class="num">${fmtNum(st.replies)}</td>
                       <td class="num">${fmtNum(st.taps_back)}</td>
                       <td class="num">${fmtNum(st.taps_forward)}</td>
@@ -1534,7 +1663,6 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         kpiCard('Visitas a la Página', fmtNum(fb.summary.page_views), `Tráfico directo al perfil de Facebook`, deltaBadge(fb.summary.page_views, pFb && pFb.summary.page_views), 'fb')
       ].join('');
 
-      // FB Daily Views & Reach Chart
       const fbDaily = fb.daily || [];
       destroyChart('fbDaily');
       charts.fbDaily = new Chart(document.getElementById('chartFbDaily'), {
@@ -1542,23 +1670,22 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         data: {
           labels: fbDaily.map(d => d.date.slice(5)),
           datasets: [
-            { label: 'Visualizaciones', data: fbDaily.map(d => d.views || 0), backgroundColor: 'rgba(24, 119, 242, 0.72)', borderRadius: 4, yAxisID: 'y' },
-            { label: 'Alcance único', data: fbDaily.map(d => d.reach || 0), type: 'line', borderColor: '#38bdf8', backgroundColor: '#38bdf8', tension: 0.3, borderWidth: 2, pointRadius: 2.5, yAxisID: 'y' }
+            { label: 'Visualizaciones', data: fbDaily.map(d => d.views || 0), backgroundColor: 'rgba(24, 119, 242, 0.78)', borderRadius: 4, yAxisID: 'y' },
+            { label: 'Alcance único', data: fbDaily.map(d => d.reach || 0), type: 'line', borderColor: '#0089cf', backgroundColor: '#0089cf', tension: 0.3, borderWidth: 2.5, pointRadius: 2.5, yAxisID: 'y' }
           ]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
           interaction: { mode: 'index', intersect: false },
-          plugins: { legend: { labels: { color: '#cbd5e1', font: { size: 11 } } } },
+          plugins: { legend: { labels: { color: LEGEND_COLOR, font: { size: 11, weight: '600' } } } },
           scales: {
-            x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.04)' } },
-            y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.06)' } }
+            x: { ticks: { color: AXIS_TEXT }, grid: { color: 'rgba(15,23,42,0.04)' } },
+            y: { ticks: { color: AXIS_TEXT }, grid: { color: GRID_COLOR } }
           }
         }
       });
 
-      // FB Followers Curve
       destroyChart('fbFollowers');
       charts.fbFollowers = new Chart(document.getElementById('chartFbFollowers'), {
         type: 'line',
@@ -1567,8 +1694,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           datasets: [{
             label: 'Seguidores FB Latam',
             data: fbDaily.map(d => d.followers || null),
-            borderColor: '#10b981',
-            backgroundColor: 'rgba(16, 185, 129, 0.12)',
+            borderColor: '#059669',
+            backgroundColor: 'rgba(5, 150, 105, 0.12)',
             fill: true,
             tension: 0.25,
             borderWidth: 2.5,
@@ -1580,13 +1707,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           maintainAspectRatio: false,
           plugins: { legend: { display: false } },
           scales: {
-            x: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.04)' } },
-            y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.06)' } }
+            x: { ticks: { color: AXIS_TEXT }, grid: { color: 'rgba(15,23,42,0.04)' } },
+            y: { ticks: { color: AXIS_TEXT }, grid: { color: GRID_COLOR } }
           }
         }
       });
 
-      // FB Posts Table (Metricool CSV or API)
       const fbPosts = (mc.fb_posts && mc.fb_posts.length) ? mc.fb_posts : (fb.posts_api || []);
       document.getElementById('fbPostsTag').textContent = fbPosts.length ? `${fbPosts.length} publicaciones (Metricool CSV)` : 'Sin CSV cargado';
       document.getElementById('fbPostsTable').innerHTML = fbPosts.length ? `
@@ -1624,12 +1750,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                 <td class="num">${fmtNum(p.shares)}</td>
                 <td class="num">${fmtNum(p.clicks)}</td>
                 <td class="num"><strong>${fmtNum(p.interactions)}</strong></td>
-                <td class="num" style="color:var(--brand-light);font-weight:700;">${fmtPct(p.engagement_rate)}</td>
+                <td class="num" style="color:var(--brand-dark);font-weight:700;">${fmtPct(p.engagement_rate)}</td>
               </tr>`).join('')}
           </tbody>
         </table>` : `<div class="empty-box">Sin CSV de publicaciones de Facebook cargado para ${fmtMonth(mKey)}. Dejá el export de Metricool en <code>imports/${mKey}/</code> para ver el ranking de posts.</div>`;
 
-      // FB Stories Strip
       const fbStories = mc.fb_stories || [];
       document.getElementById('fbStoriesTag').textContent = fbStories.length ? `${fbStories.length} historias` : 'Sin CSV';
       document.getElementById('fbStoriesStrip').innerHTML = fbStories.length ? `
@@ -1651,8 +1776,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           labels: igGender.map(x => gMap[x.label] || x.label),
           datasets: [{
             data: igGender.map(x => x.value),
-            backgroundColor: ['#0089cf', '#64748b', '#e1306c'],
-            borderColor: '#15202b',
+            backgroundColor: ['#0089cf', '#94a3b8', '#d62976'],
+            borderColor: '#ffffff',
             borderWidth: 3
           }]
         },
@@ -1660,7 +1785,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           responsive: true,
           maintainAspectRatio: false,
           cutout: '62%',
-          plugins: { legend: { position: 'bottom', labels: { color: '#cbd5e1', font: { size: 12 } } } }
+          plugins: { legend: { position: 'bottom', labels: { color: LEGEND_COLOR, font: { size: 12, weight: '600' } } } }
         }
       });
 
@@ -1675,7 +1800,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           datasets: [{
             label: 'Seguidores',
             data: ageOrder.map(k => igAgeMap[k] || 0),
-            backgroundColor: 'rgba(0, 137, 207, 0.85)',
+            backgroundColor: '#0089cf',
             borderRadius: 6
           }]
         },
@@ -1684,8 +1809,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           maintainAspectRatio: false,
           plugins: { legend: { display: false } },
           scales: {
-            x: { ticks: { color: '#94a3b8' }, grid: { display: false } },
-            y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(255,255,255,0.06)' } }
+            x: { ticks: { color: AXIS_TEXT }, grid: { display: false } },
+            y: { ticks: { color: AXIS_TEXT }, grid: { color: GRID_COLOR } }
           }
         }
       });
@@ -1753,6 +1878,20 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       document.getElementById('footerNote').textContent = `Compilado: ${builtDate} · Datos 100% orgánicos (Meta Graph API + Metricool CSV)`;
     }
 
+    function exportToPdf() {
+      const mKey = document.getElementById('monthSelect').value;
+      const origTitle = document.title;
+      document.title = `Reporte baslac Latam - ${fmtMonth(mKey)}`;
+      Object.values(charts).forEach(ch => { try { ch.resize(); } catch (e) {} });
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => {
+          document.title = origTitle;
+          Object.values(charts).forEach(ch => { try { ch.resize(); } catch (e) {} });
+        }, 500);
+      }, 150);
+    }
+
     function init() {
       const mSel = document.getElementById('monthSelect');
       const cSel = document.getElementById('compareSelect');
@@ -1783,6 +1922,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         cSel.disabled = !e.target.checked;
         renderDashboard();
       });
+      document.getElementById('btnDownloadPdf').addEventListener('click', exportToPdf);
 
       renderMonthlyTrend();
       renderDashboard();
@@ -1805,7 +1945,6 @@ def main() -> int:
     copy_assets()
 
     payload = json.dumps(data, ensure_ascii=False)
-    # Evitar cierre accidental de tag script dentro de captions
     payload = payload.replace("</script>", "<\\/script>")
     html = HTML_TEMPLATE.replace("__DASHBOARD_JSON__", payload)
 
