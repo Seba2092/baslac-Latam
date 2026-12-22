@@ -676,7 +676,10 @@
         "saves": 3,
         "shares": 3,
         "interactions": 38,
-        "engagement_rate": 7.31
+        "engagement_rate": 7.31,
+        "avg_watch_sec": 6.0,
+        "view_rate_3s": 30.8,
+        "reposts": 2
       },
       {
         "id": "17952327372321391",
@@ -733,7 +736,10 @@
         "saves": 1,
         "shares": 2,
         "interactions": 31,
-        "engagement_rate": 8.68
+        "engagement_rate": 8.68,
+        "avg_watch_sec": 9.1,
+        "view_rate_3s": 35.1,
+        "reposts": 1
       }
     ]
   },
@@ -1476,12 +1482,402 @@
     "posts_api_note": "(#10) This endpoint requires the 'pages_read_user_content' permission or the 'Page Public Content Access' feature. Refer to https://developers.facebook.com/docs/apps/review/login-permissions#manage-pages and https://developers.facebook.com/docs/apps/review/feature#reference-PAGES_ACCESS for details."
   },
   "metricool": {
-    "imported_files": [],
-    "ig_stories": [],
+    "imported_files": [
+      {
+        "file": "facebook-posts_2026-10-01_2026-10-31.csv",
+        "kind": "fb_posts",
+        "rows": 5
+      },
+      {
+        "file": "facebook-reels_2026-10-01_2026-10-31.csv",
+        "kind": "fb_reels",
+        "rows": 3
+      },
+      {
+        "file": "facebook-stories_2026-10-01_2026-10-31.csv",
+        "kind": "fb_stories",
+        "rows": 10
+      },
+      {
+        "file": "instagram-reels_2026-10-01_2026-10-31.csv",
+        "kind": "ig_reels_extra",
+        "rows": 3
+      },
+      {
+        "file": "instagram-stories_2026-10-01_2026-10-31.csv",
+        "kind": "ig_stories",
+        "rows": 11
+      }
+    ],
+    "ig_stories": [
+      {
+        "id": "ig_story_2026-10_11",
+        "date": "2026-10-15 20:04",
+        "type": "VIDEO",
+        "caption": "Story (video) — 2026-10-15",
+        "reach": 178,
+        "impressions": 186,
+        "replies": 0,
+        "taps_forward": 121,
+        "taps_back": 0,
+        "exits": 20,
+        "retention_pct": 88.8,
+        "permalink": "https://www.instagram.com/stories/baslac.latinoamerica/4008763670112378981",
+        "thumb": "assets/thumbs/2026-10/ig_story_11.jpg"
+      },
+      {
+        "id": "ig_story_2026-10_07",
+        "date": "2026-10-20 20:46",
+        "type": "IMAGE",
+        "caption": "Story (image) — 2026-10-20",
+        "reach": 145,
+        "impressions": 145,
+        "replies": 0,
+        "taps_forward": 109,
+        "taps_back": 0,
+        "exits": 23,
+        "retention_pct": 84.1,
+        "permalink": "https://www.instagram.com/stories/baslac.latinoamerica/4012408747067999145",
+        "thumb": "assets/thumbs/2026-10/ig_story_07.jpg"
+      },
+      {
+        "id": "ig_story_2026-10_04",
+        "date": "2026-10-22 20:24",
+        "type": "IMAGE",
+        "caption": "Story (image) — 2026-10-22",
+        "reach": 144,
+        "impressions": 144,
+        "replies": 0,
+        "taps_forward": 102,
+        "taps_back": 2,
+        "exits": 18,
+        "retention_pct": 87.5,
+        "permalink": "https://www.instagram.com/stories/baslac.latinoamerica/4013846980930840978",
+        "thumb": "assets/thumbs/2026-10/ig_story_04.jpg"
+      },
+      {
+        "id": "ig_story_2026-10_06",
+        "date": "2026-10-20 20:47",
+        "type": "IMAGE",
+        "caption": "Story (image) — 2026-10-20",
+        "reach": 133,
+        "impressions": 133,
+        "replies": 0,
+        "taps_forward": 113,
+        "taps_back": 12,
+        "exits": 14,
+        "retention_pct": 89.5,
+        "permalink": "https://www.instagram.com/stories/baslac.latinoamerica/4012408864332577597",
+        "thumb": "assets/thumbs/2026-10/ig_story_06.jpg"
+      },
+      {
+        "id": "ig_story_2026-10_10",
+        "date": "2026-10-15 20:09",
+        "type": "IMAGE",
+        "caption": "Story (image) — 2026-10-15",
+        "reach": 123,
+        "impressions": 124,
+        "replies": 0,
+        "taps_forward": 114,
+        "taps_back": 19,
+        "exits": 10,
+        "retention_pct": 91.9,
+        "permalink": "https://www.instagram.com/stories/baslac.latinoamerica/4008765860782577986",
+        "thumb": "assets/thumbs/2026-10/ig_story_10.jpg"
+      },
+      {
+        "id": "ig_story_2026-10_05",
+        "date": "2026-10-20 20:47",
+        "type": "IMAGE",
+        "caption": "Story (image) — 2026-10-20",
+        "reach": 118,
+        "impressions": 118,
+        "replies": 0,
+        "taps_forward": 83,
+        "taps_back": 9,
+        "exits": 30,
+        "retention_pct": 74.6,
+        "permalink": "https://www.instagram.com/stories/baslac.latinoamerica/4012409020477927545",
+        "thumb": "assets/thumbs/2026-10/ig_story_05.jpg"
+      },
+      {
+        "id": "ig_story_2026-10_03",
+        "date": "2026-10-22 20:24",
+        "type": "IMAGE",
+        "caption": "Story (image) — 2026-10-22",
+        "reach": 117,
+        "impressions": 118,
+        "replies": 0,
+        "taps_forward": 96,
+        "taps_back": 9,
+        "exits": 11,
+        "retention_pct": 90.6,
+        "permalink": "https://www.instagram.com/stories/baslac.latinoamerica/4013847131674201830",
+        "thumb": "assets/thumbs/2026-10/ig_story_03.jpg"
+      },
+      {
+        "id": "ig_story_2026-10_02",
+        "date": "2026-10-22 20:25",
+        "type": "IMAGE",
+        "caption": "Story (image) — 2026-10-22",
+        "reach": 107,
+        "impressions": 109,
+        "replies": 0,
+        "taps_forward": 97,
+        "taps_back": 8,
+        "exits": 5,
+        "retention_pct": 95.3,
+        "permalink": "https://www.instagram.com/stories/baslac.latinoamerica/4013847298825574498",
+        "thumb": "assets/thumbs/2026-10/ig_story_02.jpg"
+      },
+      {
+        "id": "ig_story_2026-10_09",
+        "date": "2026-10-15 20:09",
+        "type": "IMAGE",
+        "caption": "Story (image) — 2026-10-15",
+        "reach": 107,
+        "impressions": 108,
+        "replies": 0,
+        "taps_forward": 81,
+        "taps_back": 17,
+        "exits": 26,
+        "retention_pct": 75.7,
+        "permalink": "https://www.instagram.com/stories/baslac.latinoamerica/4008765921801453698",
+        "thumb": "assets/thumbs/2026-10/ig_story_09.jpg"
+      },
+      {
+        "id": "ig_story_2026-10_01",
+        "date": "2026-10-22 20:26",
+        "type": "IMAGE",
+        "caption": "Story (image) — 2026-10-22",
+        "reach": 102,
+        "impressions": 102,
+        "replies": 0,
+        "taps_forward": 88,
+        "taps_back": 6,
+        "exits": 13,
+        "retention_pct": 87.3,
+        "permalink": "https://www.instagram.com/stories/baslac.latinoamerica/4013847921713405174",
+        "thumb": "assets/thumbs/2026-10/ig_story_01.jpg"
+      },
+      {
+        "id": "ig_story_2026-10_08",
+        "date": "2026-10-18 11:03",
+        "type": "IMAGE",
+        "caption": "Story (image) — 2026-10-18",
+        "reach": 0,
+        "impressions": 0,
+        "replies": 0,
+        "taps_forward": 69,
+        "taps_back": 0,
+        "exits": 20,
+        "retention_pct": null,
+        "permalink": "https://www.instagram.com/stories/baslac.latinoamerica/4010665301687768160",
+        "thumb": "assets/thumbs/2026-10/ig_story_08.jpg"
+      }
+    ],
     "ig_followers_override": null,
-    "fb_posts": [],
-    "fb_reels": [],
-    "fb_stories": [],
+    "fb_posts": [
+      {
+        "id": "fb_post_2026-10_04",
+        "date": "2026-10-14 19:24",
+        "type": "album",
+        "caption": "🔧 Un solo producto. Dos etapas resueltas.\nLa Masilla Universal 12-20, unifica el proceso de relleno y terminación en una sola aplicación, para trabajar de forma más simple y eficiente.\n\nCon solo 3% de catalizador 56-20, es apta para aplicar sobre chapa, acero galvanizado y aluminio.\n\n⚙️ Menos pasos. Más eficiencia en el proceso de reparación #TieneSentido.",
+        "reach": 879,
+        "views": 1418,
+        "reactions": 27,
+        "comments": 2,
+        "shares": 4,
+        "clicks": 43,
+        "link_clicks": 0,
+        "video_views": 0,
+        "interactions": 76,
+        "engagement_rate": 8.65,
+        "permalink": "https://facebook.com/1009045727077970/posts/1972582534057613",
+        "thumb": "assets/thumbs/2026-10/fb_post_04.jpg"
+      },
+      {
+        "id": "fb_post_2026-10_03",
+        "date": "2026-10-16 19:03",
+        "type": "photo",
+        "caption": "🛠️ Una buena reparación comienza con una superficie bien preparada.\n\nSigue estos 3 pasos clave de limpieza y sellado para obtener una base adecuada antes de continuar con el proceso:\n1️⃣ Desengrasa con 70-10 Silicon Remover.\n2️⃣ Rellena o promueve la adherencia: Masilla 12-20.\n3️⃣ Prepara el metal vivo con Imprimación Fosfatante 27-10.\n\n🎯 Un proceso claro, paso a paso, para trabajar con mayor precisión y eficiencia.",
+        "reach": 873,
+        "views": 1394,
+        "reactions": 19,
+        "comments": 2,
+        "shares": 3,
+        "clicks": 24,
+        "link_clicks": 0,
+        "video_views": 0,
+        "interactions": 48,
+        "engagement_rate": 5.5,
+        "permalink": "https://facebook.com/1009045727077970/posts/1974859717163228",
+        "thumb": "assets/thumbs/2026-10/fb_post_03.jpg"
+      },
+      {
+        "id": "fb_post_2026-10_05",
+        "date": "2026-10-08 19:02",
+        "type": "album",
+        "caption": "⏱️ Menos tiempo en cabina. Más vehículos listos para entregar. Transparente Rápido 40-10, acelera el proceso de reparación de piezas pequeñas y optimiza los tiempos de entrega.\n\n🚗 Secado en solo 20 minutos a 60 °C\n🌬️ ó 2 horas al aire a 20 °C\n\nUna solución pensada para agilizar el trabajo y acelerar la rotación de vehículos #HaceSentido",
+        "reach": 424,
+        "views": 670,
+        "reactions": 11,
+        "comments": 0,
+        "shares": 2,
+        "clicks": 16,
+        "link_clicks": 0,
+        "video_views": 0,
+        "interactions": 29,
+        "engagement_rate": 6.84,
+        "permalink": "https://facebook.com/1009045727077970/posts/1965731314742735",
+        "thumb": "assets/thumbs/2026-10/fb_post_05.jpg"
+      },
+      {
+        "id": "fb_post_2026-10_02",
+        "date": "2026-10-27 18:01",
+        "type": "album",
+        "caption": "🎨 La fórmula correcta hace la diferencia.\nPara preparar correctamente la serie 30 esmalte poliuretano, sigue las proporciones indicadas para obtener el rendimiento esperado\n\n📌 La proporción adecuada y el producto indicado según la temperatura son claves para un proceso de aplicación eficiente.\n\n¡Guarda este contenido para cuando lo necesites!",
+        "reach": 395,
+        "views": 640,
+        "reactions": 12,
+        "comments": 0,
+        "shares": 2,
+        "clicks": 17,
+        "link_clicks": 0,
+        "video_views": 0,
+        "interactions": 31,
+        "engagement_rate": 7.85,
+        "permalink": "https://facebook.com/1009045727077970/posts/1987621155887084",
+        "thumb": "assets/thumbs/2026-10/fb_post_02.jpg"
+      },
+      {
+        "id": "fb_post_2026-10_01",
+        "date": "2026-10-31 10:03",
+        "type": "album",
+        "caption": "🎃👻 3 monstruos que no quieres ver aparecer en tu cabina este Halloween.\n\nOjos de pescado, descuelgues, pintura rajada en plásticos… algunos defectos pueden convertirse en verdaderas pesadillas para el taller.😱\nPero hay algo mejor que combatirlos: prevenirlos. 🛠️\nDesliza el carrusel 👉 y descubre cómo identificar estos problemas y qué soluciones baslac te ayudan a mantenerlos lejos de tu cabina.\n\n📌 Guarda esta guía y prepárate para espantar los defectos.",
+        "reach": 270,
+        "views": 444,
+        "reactions": 8,
+        "comments": 0,
+        "shares": 4,
+        "clicks": 12,
+        "link_clicks": 0,
+        "video_views": 0,
+        "interactions": 24,
+        "engagement_rate": 8.89,
+        "permalink": "https://facebook.com/1009045727077970/posts/1992284722087394",
+        "thumb": "assets/thumbs/2026-10/fb_post_01.jpg"
+      }
+    ],
+    "fb_reels": [
+      {
+        "id": "fb_reel_2026-10_02",
+        "date": "2026-10-23 14:06",
+        "type": "reel",
+        "caption": "✨ Cuando el acabado habla por sí solo.\nUn acabado con máxima profundidad óptica, brillo tipo espejo y la resistencia necesaria para enfrentar las condiciones de la intemperie. 💎\n40-40 Clear TOP es el barniz de alta gama de baslac para trabajos generales y acabados donde cada detalle cuenta.\n\n🔝 Máximo acabado. Máxima exigencia.",
+        "views": 1125,
+        "reach": 0,
+        "likes": 31,
+        "comments": 11,
+        "avg_watch_sec": 4.1,
+        "total_watch_sec": 4616.7,
+        "engagement_rate": 0.0,
+        "permalink": "https://www.facebook.com/reel/1463210055763594/",
+        "thumb": "assets/thumbs/2026-10/fb_reel_02.jpg"
+      },
+      {
+        "id": "fb_reel_2026-10_03",
+        "date": "2026-10-02 19:01",
+        "type": "reel",
+        "caption": "Con el barniz baslac 40-10 logras máxima rotación y acabado profesional sin saturar la cabina: 🔹 Mezcla: 2:1 + 10% catalizador (50-15 normal o 50-20 rápido) + diluyente 60-20. 🔹 Secado: 4 h al aire a 20 °C o solo 20 min a 60 °C. 🔹 Terminación: Extra fácil de pulir para entregar el trabajo a tiempo.\n Optimiza los tiempos de tu taller con calidad garantizada.\n\n👉 Escríbenos por mensaje directo o contacta a tu distribuidor oficial para más información.\n\n#baslac #baslacLATAM #RepintadoAutomotriz #HojalateriaYPintura #PintoresDeAutos #BarnizAutomotriz #CarRefinish",
+        "views": 1103,
+        "reach": 0,
+        "likes": 25,
+        "comments": 4,
+        "avg_watch_sec": 5.55,
+        "total_watch_sec": 6122.41,
+        "engagement_rate": 0.0,
+        "permalink": "https://www.facebook.com/reel/2008779276501165/",
+        "thumb": ""
+      },
+      {
+        "id": "fb_reel_2026-10_01",
+        "date": "2026-10-29 16:03",
+        "type": "reel",
+        "caption": "En el repintado automotriz, la experiencia del técnico es clave, pero sin las herramientas y la tecnología adecuadas, los tiempos se alargan y los retrabajos aumentan. Invertir en equipos modernos es rentabilidad y calidad garantizada para tu taller.\n\n👉 Guarda este video para tener siempre a mano el recordatorio de optimizar tus procesos.\n\n📲 Comparte este tip del Profe Medina con tu equipo.",
+        "views": 1024,
+        "reach": 0,
+        "likes": 47,
+        "comments": 10,
+        "avg_watch_sec": 10.92,
+        "total_watch_sec": 11180.9,
+        "engagement_rate": 0.0,
+        "permalink": "https://www.facebook.com/reel/1709728257386607/",
+        "thumb": "assets/thumbs/2026-10/fb_reel_01.jpg"
+      }
+    ],
+    "fb_stories": [
+      {
+        "id": "fb_story_2026-10_09",
+        "date": "2026-10-22 19:26",
+        "type": "PHOTO",
+        "thumb": "assets/thumbs/2026-10/fb_story_09.jpg"
+      },
+      {
+        "id": "fb_story_2026-10_07",
+        "date": "2026-10-22 19:25",
+        "type": "PHOTO",
+        "thumb": "assets/thumbs/2026-10/fb_story_07.jpg"
+      },
+      {
+        "id": "fb_story_2026-10_01",
+        "date": "2026-10-22 19:24",
+        "type": "PHOTO",
+        "thumb": "assets/thumbs/2026-10/fb_story_01.jpg"
+      },
+      {
+        "id": "fb_story_2026-10_08",
+        "date": "2026-10-22 19:24",
+        "type": "PHOTO",
+        "thumb": "assets/thumbs/2026-10/fb_story_08.jpg"
+      },
+      {
+        "id": "fb_story_2026-10_04",
+        "date": "2026-10-20 19:47",
+        "type": "PHOTO",
+        "thumb": "assets/thumbs/2026-10/fb_story_04.jpg"
+      },
+      {
+        "id": "fb_story_2026-10_05",
+        "date": "2026-10-20 19:47",
+        "type": "PHOTO",
+        "thumb": "assets/thumbs/2026-10/fb_story_05.jpg"
+      },
+      {
+        "id": "fb_story_2026-10_10",
+        "date": "2026-10-20 19:47",
+        "type": "PHOTO",
+        "thumb": "assets/thumbs/2026-10/fb_story_10.jpg"
+      },
+      {
+        "id": "fb_story_2026-10_03",
+        "date": "2026-10-18 10:02",
+        "type": "PHOTO",
+        "thumb": "assets/thumbs/2026-10/fb_story_03.jpg"
+      },
+      {
+        "id": "fb_story_2026-10_02",
+        "date": "2026-10-15 19:09",
+        "type": "PHOTO",
+        "thumb": "assets/thumbs/2026-10/fb_story_02.jpg"
+      },
+      {
+        "id": "fb_story_2026-10_06",
+        "date": "2026-10-15 19:09",
+        "type": "PHOTO",
+        "thumb": "assets/thumbs/2026-10/fb_story_06.jpg"
+      }
+    ],
     "third_party_shared": []
   }
 }

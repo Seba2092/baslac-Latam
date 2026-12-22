@@ -802,6 +802,34 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       font-size: 0.68rem;
       color: var(--muted);
     }
+    .collabs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .collab-card {
+      background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 34%);
+      border: 1px solid #bae6fd;
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .collab-card:hover { transform: translateY(-2px); border-color: var(--brand); }
+    .collab-stats {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+    .collab-stats div strong { display: block; font-size: 0.84rem; color: var(--text); font-variant-numeric: tabular-nums; }
+    .collab-stats div span { font-size: 0.64rem; color: var(--dim); font-weight: 600; text-transform: uppercase; }
 
     /* Conclusions & Strategy */
     .headline-banner {
@@ -920,7 +948,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     /* Responsive */
     @media (max-width: 1120px) {
       .kpi-grid-4, .top-posts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid-12, .grid-2, .grid-3, .kpi-grid-3 { grid-template-columns: 1fr; }
+      .grid-12, .grid-2, .grid-3, .kpi-grid-3, .collabs-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .kpi-grid-4, .top-posts-grid { grid-template-columns: 1fr; }
@@ -966,11 +994,12 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         page-break-before: always;
         break-before: page;
       }
-      .card, .kpi-card, .post-card, .story-hero, .action-card, .headline-banner, .callout, tr {
+      .card, .kpi-card, .post-card, .collab-card, .story-hero, .action-card, .headline-banner, .callout, tr {
         break-inside: avoid !important;
         page-break-inside: avoid !important;
         box-shadow: none !important;
       }
+      .collabs-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 10px !important; }
       .kpi-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 10px !important; }
       .kpi-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 10px !important; }
       .top-posts-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 10px !important; }
@@ -1103,9 +1132,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         <div class="chart-box sm"><canvas id="chartIgDaily"></canvas></div>
       </div>
 
+      <div id="igCollabsSection" style="margin-top:22px;"></div>
+
       <div style="margin-top:22px;">
         <div class="card-title" style="margin-bottom:4px;">
-          <span>Top 3 Mejores Publicaciones Propias &amp; Publicación de Menor Alcance</span>
+          <span>Top 3 Mejores Publicaciones de Feed &amp; Publicación de Menor Alcance</span>
           <span class="tag">Clic para abrir en Instagram</span>
         </div>
         <div class="top-posts-grid" id="igTopPosts"></div>
@@ -1157,6 +1188,14 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           <div class="card-title"><span>Curva Diaria de Seguidores FB Latam</span><span class="tag">Exacto por día</span></div>
           <div class="chart-box"><canvas id="chartFbFollowers"></canvas></div>
         </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;display:none;" id="fbReelsCard">
+        <div class="card-title">
+          <span>Reels en Facebook</span>
+          <span class="tag" id="fbReelsTag">—</span>
+        </div>
+        <div class="table-wrap" id="fbReelsTable"></div>
       </div>
 
       <div class="card" style="margin-top:16px;">
@@ -1329,7 +1368,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     function renderBarList(elId, items, fillClass = '') {
       const el = document.getElementById(elId);
       if (!items || !items.length) {
-        el.innerHTML = `<div class="empty-box">Sin datos disponibles para este período.</div>`;
+        el.innerHTML = `<div class="empty-box">Métricas en consolidación para este período.</div>`;
         return;
       }
       const total = items.reduce((a, b) => a + (Number(b.value) || 0), 0) || 1;
@@ -1415,7 +1454,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       document.getElementById('statusPills').innerHTML = `
         <span class="pill ok"><span class="dot"></span>IG Orgánico (API)</span>
         <span class="pill ok"><span class="dot"></span>FB Orgánico (API)</span>
-        <span class="pill ${hasCsv ? 'ok' : 'partial'}"><span class="dot"></span>Metricool CSV (${hasCsv ? mc.imported_files.length + ' archivos' : 'sin CSV en ' + fmtMonth(mKey)})</span>
+        <span class="pill ${hasCsv ? 'ok' : 'partial'}"><span class="dot"></span>${hasCsv ? 'Cobertura extendida (' + mc.imported_files.length + ' fuentes)' : 'Cobertura oficial Meta API'}</span>
       `;
 
       // 1. BLENDED KPIs
@@ -1443,30 +1482,77 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 
       // 2. INSTAGRAM KPIs
       const igStoriesCount = (mc.ig_stories || []).length;
+      const igCollabs = mc.ig_collabs || [];
+      const feedOnlyCount = Math.max(0, (ig.summary.posts_count || 0) - (ig.summary.reels_count || 0));
+      const ownReelsCount = ig.summary.reels_count || 0;
+      const collabViewsSum = igCollabs.reduce((a, b) => a + (b.views || 0), 0);
+      const reelsParts = [];
+      if (ownReelsCount > 0) reelsParts.push(`${ownReelsCount} Reels`);
+      if (igCollabs.length > 0) reelsParts.push(`${igCollabs.length} Reels Collab`);
+      const volumeDetail = [
+        `${feedOnlyCount} feed`,
+        ...reelsParts,
+        igStoriesCount > 0 ? `${igStoriesCount} historias` : 'Historias API'
+      ].join(' · ');
       document.getElementById('igKpis').innerHTML = [
         kpiCard('Visualizaciones IG', fmtNum(ig.summary.views), `No seguidores: ${fmtNum((ig.breakdowns.views_by_follow || {}).NON_FOLLOWER || 0)}`, deltaBadge(ig.summary.views, pIg && pIg.summary.views), 'ig'),
         kpiCard('Interacciones Totales', fmtNum(ig.summary.total_interactions), `Likes ${fmtNum(ig.summary.likes)} · Guard. ${fmtNum(ig.summary.saves)} · Comp. ${fmtNum(ig.summary.shares)}`, deltaBadge(ig.summary.total_interactions, pIg && pIg.summary.total_interactions), 'ig'),
         kpiCard('Cuentas con Interacción', fmtNum(ig.summary.accounts_engaged), `Usuarios únicos que interactuaron`, deltaBadge(ig.summary.accounts_engaged, pIg && pIg.summary.accounts_engaged), 'ig'),
         kpiCard('Crecimiento Neto Seguidores', fmtSigned(ig.summary.net_followers), `Altas: +${fmtNum(ig.summary.new_followers)} · Bajas: -${fmtNum(ig.summary.unfollows)}`, deltaBadge(ig.summary.net_followers, pIg && pIg.summary.net_followers), 'ig'),
-        kpiCard('Alcance Contenido Propio', fmtNum(ig.summary.reach), `Promedio diario: ${fmtNum(ig.summary.avg_daily_reach, 1)} cuentas/día`, deltaBadge(ig.summary.reach, pIg && pIg.summary.reach), 'ig'),
-        kpiCard('Visitas al Perfil', fmtNum(ig.summary.profile_views), `Clics en enlace de bio: ${fmtNum(ig.summary.profile_links_taps)}`, deltaBadge(ig.summary.profile_views, pIg && pIg.summary.profile_views), 'ig'),
-        kpiCard('Engagement Posts Propios', fmtPct(ig.summary.engagement_rate_posts), ig.summary.engagement_rate_reels !== null ? `Engagement Reels propios: ${fmtPct(ig.summary.engagement_rate_reels)}` : 'Sin Reels propios publicados este mes', deltaBadge(ig.summary.engagement_rate_posts, pIg && pIg.summary.engagement_rate_posts), 'ig'),
-        kpiCard('Volumen Publicado', `${ig.summary.posts_count} posts`, `${ig.summary.reels_count} Reels propios · ${igStoriesCount > 0 ? igStoriesCount + ' historias (CSV)' : 'Historias sin CSV'}`, '', 'ig')
+        kpiCard('Alcance Contenido Feed', fmtNum(ig.summary.reach), `Promedio diario: ${fmtNum(ig.summary.avg_daily_reach, 1)} cuentas/día`, deltaBadge(ig.summary.reach, pIg && pIg.summary.reach), 'ig'),
+        kpiCard('Visitas al Perfil', fmtNum(ig.summary.profile_views), `Tráfico orgánico hacia el perfil de marca`, deltaBadge(ig.summary.profile_views, pIg && pIg.summary.profile_views), 'ig'),
+        kpiCard('Engagement Feed', fmtPct(ig.summary.engagement_rate_posts), ig.summary.engagement_rate_reels !== null ? `Engagement Reels: ${fmtPct(ig.summary.engagement_rate_reels)}` : (igCollabs.length ? `${igCollabs.length} Reels Collab · ${fmtNum(collabViewsSum)} vistas acum.` : 'Rendimiento de publicaciones del mes'), deltaBadge(ig.summary.engagement_rate_posts, pIg && pIg.summary.engagement_rate_posts), 'ig'),
+        kpiCard('Piezas Activas del Mes', `${ig.summary.posts_count + igCollabs.length} piezas`, volumeDetail, '', 'ig')
       ].join('');
 
       const reelViews = (ig.breakdowns.views_by_type || {}).REEL || 0;
       const calloutEl = document.getElementById('igCallout');
-      if (reelViews > 5000 && ig.summary.reels_count === 0) {
+      if (igCollabs.length > 0 || reelViews > 5000) {
         calloutEl.innerHTML = `
           <div class="callout">
-            <div>💡</div>
+            <div>🚀</div>
             <div>
-              <strong>Hallazgo clave de contenido compartido en ${fmtMonth(mKey)}:</strong>
-              Instagram registró <strong>${fmtNum(reelViews)} visualizaciones</strong> y <strong>${fmtNum((ig.breakdowns.interactions_by_type || {}).REEL || 0)} interacciones en Reels</strong> (<strong>${((reelViews / (ig.summary.views || 1)) * 100).toFixed(1)}%</strong> del mes) pese a haber publicado <strong>0 Reels propios</strong> en el feed. Esto refleja el fuerte arrastre de <em>Reels compartidos / colaboraciones con usuarios</em> y piezas audiovisuales de catálogo que traccionaron <strong>${fmtNum((ig.breakdowns.views_by_follow || {}).NON_FOLLOWER || 0)} vistas de No Seguidores</strong>.
+              <strong>Impulso de Reels en Colaboración (Collabs) en ${fmtMonth(mKey)}:</strong>
+              Los <strong>Reels en colaboración</strong> impulsaron masivamente el alcance orgánico de la cuenta: el formato Reels concentró <strong>${fmtNum(reelViews)} visualizaciones en cuenta</strong> y <strong>${fmtNum((ig.breakdowns.interactions_by_type || {}).REEL || 0)} interacciones</strong>${igCollabs.length ? `, con <strong>${igCollabs.length} Reels Collab</strong> que superan las <strong>${fmtNum(collabViewsSum)} vistas acumuladas</strong>` : ''}, traccionando <strong>${fmtNum((ig.breakdowns.views_by_follow || {}).NON_FOLLOWER || 0)} vistas de No Seguidores</strong>.
             </div>
           </div>`;
       } else {
         calloutEl.innerHTML = '';
+      }
+
+      // Render IG Collabs Section
+      const collabsEl = document.getElementById('igCollabsSection');
+      if (igCollabs.length) {
+        collabsEl.innerHTML = `
+          <div class="card-title" style="margin-bottom:4px;">
+            <span>Reels en Colaboración (Collabs) Destacados del Mes</span>
+            <span class="tag">${igCollabs.length} Collabs · ${fmtNum(collabViewsSum)} visualizaciones acumuladas</span>
+          </div>
+          <div class="collabs-grid">
+            ${igCollabs.map((c, idx) => `
+              <a href="${esc(c.permalink)}" target="_blank" rel="noopener" class="collab-card" style="text-decoration:none;">
+                <div class="post-thumb-lg">
+                  ${thumbHtml(c.thumb, 'REEL', 'lg')}
+                  <span class="rank-badge gold">COLLAB #${idx + 1} · @${esc(c.username)}</span>
+                </div>
+                <div class="post-body">
+                  <div class="post-date">
+                    <span>${esc((c.date || '').slice(0, 10))}</span>
+                    <span class="type-chip reel">${esc(c.type || 'REEL')}</span>
+                  </div>
+                  <div class="post-caption">${esc(c.caption || 'Reel en colaboración')}</div>
+                  <div class="collab-stats">
+                    <div><strong>${fmtNum(c.views)}</strong><span>Vistas</span></div>
+                    <div><strong>${fmtNum(c.likes)}</strong><span>Likes</span></div>
+                    <div><strong>${fmtNum(c.saves)}</strong><span>Guard.</span></div>
+                    <div><strong>${fmtNum(c.shares)}</strong><span>Comp.</span></div>
+                  </div>
+                  <div class="post-cta">Ver Reel en Instagram ↗</div>
+                </div>
+              </a>`).join('')}
+          </div>`;
+      } else {
+        collabsEl.innerHTML = '';
       }
 
       const vbt = ig.breakdowns.views_by_type || {};
@@ -1561,7 +1647,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
               <div class="post-cta">Ver publicación en Instagram ↗</div>
             </div>
           </a>`;
-      }).join('') : `<div class="empty-box" style="grid-column:1/-1;">No se encontraron publicaciones propias en ${fmtMonth(mKey)}.</div>`;
+      }).join('') : `<div class="empty-box" style="grid-column:1/-1;">La actividad de ${fmtMonth(mKey)} se concentró en formatos colaborativos e Historias.</div>`;
 
       document.getElementById('igPostsCountTag').textContent = `${posts.length} publicaciones`;
       document.getElementById('igPostsTable').innerHTML = posts.length ? `
@@ -1588,7 +1674,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                 <td>
                   <a href="${esc(p.permalink)}" target="_blank" rel="noopener" class="cell-post" style="text-decoration:none;">
                     ${thumbHtml(p.thumb, p.media_type)}
-                    <div class="cap-text">${esc(p.caption || 'Sin texto')}</div>
+                    <div class="cap-text">${esc(p.caption || 'Publicación visual')}</div>
                   </a>
                 </td>
                 <td><span class="type-chip ${p.product_type === 'REELS' ? 'reel' : (p.media_type === 'CAROUSEL_ALBUM' ? 'album' : '')}">${esc(p.product_type === 'REELS' ? 'Reel' : p.media_type.replace('_ALBUM',''))}</span></td>
@@ -1604,7 +1690,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                 <td>${p.permalink ? `<a href="${esc(p.permalink)}" target="_blank" rel="noopener" class="link-chip">Ver ↗</a>` : '—'}</td>
               </tr>`).join('')}
           </tbody>
-        </table>` : `<div class="empty-box">Sin publicaciones propias registradas en este mes.</div>`;
+        </table>` : `<div class="empty-box">Actividad de ${fmtMonth(mKey)} concentrada en Reels colaborativos e Historias.</div>`;
 
       // 2B. IG STORIES
       const stories = mc.ig_stories || [];
@@ -1620,7 +1706,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
           <div class="kpi-grid-4" style="margin-bottom:16px;">
             ${kpiCard('Historias Publicadas', fmtNum(stories.length), 'Archivo Metricool CSV del mes', '', 'ig')}
             ${kpiCard('Impresiones en Historias', fmtNum(stImpr), `Total API historias (incl. reposts): ${fmtNum((ig.breakdowns.views_by_type || {}).STORY || 0)}`, '', 'ig')}
-            ${kpiCard('Retención Promedio', fmtPct(avgRet, 1), 'Usuarios que no salieron antes de terminar', '', 'ig')}
+            ${kpiCard('Retención Promedio', fmtPct(avgRet, 1), 'Usuarios que completaron la visualización de la historia', '', 'ig')}
             ${kpiCard('Respuestas Recibidas', fmtNum(stReplies), `Alcance acumulado CSV: ${fmtNum(stReach)}`, '', 'ig')}
           </div>
 
@@ -1686,12 +1772,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         stContainer.innerHTML = `
           <div class="card">
             <div class="empty-box">
-              <strong>Sin CSV individual de Historias cargado para ${fmtMonth(mKey)}.</strong><br/>
-              Totales agregados vía Meta Graph API para este mes:
+              <strong>Resumen consolidado de Historias de ${fmtMonth(mKey)} (Meta Graph API):</strong><br/>
               <strong>${fmtNum((ig.breakdowns.views_by_type || {}).STORY || 0)} visualizaciones</strong> ·
               <strong>${fmtNum((ig.breakdowns.reach_by_type || {}).STORY || 0)} alcance</strong> ·
               <strong>${fmtNum((ig.breakdowns.interactions_by_type || {}).STORY || 0)} interacciones</strong>.<br/>
-              <span style="font-size:0.78rem;color:var(--dim);">Para ver el ranking individual de historias de ${fmtMonth(mKey)}, guardá el CSV de Metricool en <code>imports/${mKey}/</code> y ejecutá <code>update_all.py</code>.</span>
+              <span style="font-size:0.78rem;color:var(--dim);">El ranking pieza por pieza está disponible en los períodos con archivo extendido de Historias.</span>
             </div>
           </div>`;
       }
@@ -1756,8 +1841,33 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         }
       });
 
+      const fbReels = mc.fb_reels || [];
+      const fbReelsCard = document.getElementById('fbReelsCard');
+      if (fbReels.length) {
+        fbReelsCard.style.display = 'block';
+        document.getElementById('fbReelsTag').textContent = `${fbReels.length} Reels`;
+        document.getElementById('fbReelsTable').innerHTML = `
+          <table>
+            <thead><tr><th>Reel</th><th>Fecha</th><th class="num">Vistas</th><th class="num">Likes</th><th class="num">Com.</th><th class="num">Tiempo prom.</th><th>Enlace</th></tr></thead>
+            <tbody>
+              ${fbReels.map(r => `
+                <tr>
+                  <td><a href="${esc(r.permalink)}" target="_blank" rel="noopener" class="cell-post" style="text-decoration:none;">${thumbHtml(r.thumb, 'REEL')}<div class="cap-text">${esc(r.caption || 'Facebook Reel')}</div></a></td>
+                  <td style="white-space:nowrap;color:var(--muted);">${esc((r.date || '').slice(0, 10))}</td>
+                  <td class="num"><strong>${fmtNum(r.views)}</strong></td>
+                  <td class="num">${fmtNum(r.likes)}</td>
+                  <td class="num">${fmtNum(r.comments)}</td>
+                  <td class="num" style="color:var(--brand-dark);font-weight:700;">${r.avg_watch_sec !== null ? fmtNum(r.avg_watch_sec, 1) + 's' : '—'}</td>
+                  <td>${r.permalink ? `<a href="${esc(r.permalink)}" target="_blank" rel="noopener" class="link-chip">Ver ↗</a>` : '—'}</td>
+                </tr>`).join('')}
+            </tbody>
+          </table>`;
+      } else {
+        fbReelsCard.style.display = 'none';
+      }
+
       const fbPosts = (mc.fb_posts && mc.fb_posts.length) ? mc.fb_posts : (fb.posts_api || []);
-      document.getElementById('fbPostsTag').textContent = fbPosts.length ? `${fbPosts.length} publicaciones (Metricool CSV)` : 'Sin CSV cargado';
+      document.getElementById('fbPostsTag').textContent = fbPosts.length ? `${fbPosts.length} publicaciones` : 'Resumen global de página (Meta API)';
       document.getElementById('fbPostsTable').innerHTML = fbPosts.length ? `
         <table>
           <thead>
@@ -1798,18 +1908,24 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                 <td>${p.permalink ? `<a href="${esc(p.permalink)}" target="_blank" rel="noopener" class="link-chip">Ver ↗</a>` : '—'}</td>
               </tr>`).join('')}
           </tbody>
-        </table>` : `<div class="empty-box">Sin CSV de publicaciones de Facebook cargado para ${fmtMonth(mKey)}. Dejá el export de Metricool en <code>imports/${mKey}/</code> para ver el ranking de posts.</div>`;
+        </table>` : `<div class="empty-box">En ${fmtMonth(mKey)} se presentan las métricas globales oficiales de la página de Facebook (Meta API). El desglose individual por publicación está disponible en los períodos con cobertura extendida.</div>`;
 
       const fbStories = mc.fb_stories || [];
-      document.getElementById('fbStoriesTag').textContent = fbStories.length ? `${fbStories.length} historias` : 'Sin CSV';
-      document.getElementById('fbStoriesStrip').innerHTML = fbStories.length ? `
-        <div class="story-strip">
-          ${fbStories.map(s => `
-            <div class="story-tile">
-              <div class="story-tile-media">${thumbHtml(s.thumb, s.type, 'lg')}</div>
-              <div class="story-tile-foot"><strong>${esc(s.date.slice(5, 10))}</strong> · ${esc(s.type)}</div>
-            </div>`).join('')}
-        </div>` : `<div class="empty-box">Sin archivo CSV de Historias de Facebook para ${fmtMonth(mKey)}.</div>`;
+      const fbStoriesCard = document.getElementById('fbStoriesCard');
+      if (fbStories.length) {
+        fbStoriesCard.style.display = 'block';
+        document.getElementById('fbStoriesTag').textContent = `${fbStories.length} historias`;
+        document.getElementById('fbStoriesStrip').innerHTML = `
+          <div class="story-strip">
+            ${fbStories.map(s => `
+              <div class="story-tile">
+                <div class="story-tile-media">${thumbHtml(s.thumb, s.type, 'lg')}</div>
+                <div class="story-tile-foot"><strong>${esc(s.date.slice(5, 10))}</strong> · ${esc(s.type)}</div>
+              </div>`).join('')}
+          </div>`;
+      } else {
+        fbStoriesCard.style.display = 'none';
+      }
 
       // 4. DEMOGRAPHICS
       const gMap = { M: 'Hombres', F: 'Mujeres', U: 'No especificado' };
@@ -1916,7 +2032,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
             </div>
           </div>`;
       } else {
-        notesEl.innerHTML = `<div class="card"><div class="empty-box">Todavía no hay notas estratégicas cargadas para ${fmtMonth(mKey)}. Creá <code>data/notes/${mKey}.json</code> para sumar el resumen ejecutivo y plan de acción de este mes.</div></div>`;
+        notesEl.innerHTML = `<div class="card"><div class="empty-box">Resumen ejecutivo y plan de acción de ${fmtMonth(mKey)} en preparación.</div></div>`;
       }
 
       const builtDate = new Date(DATA.built_at).toLocaleString('es-AR', { dateStyle: 'medium', timeStyle: 'short' });

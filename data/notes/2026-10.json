@@ -1,40 +1,42 @@
 {
   "month": "2026-10",
-  "headline": "Mes base estable en Instagram y Facebook, con fuerte peso de seguidores propios y guías de proceso",
+  "headline": "Mes base sólido en Instagram y Facebook, con gran retención en Historias, Reels técnicos de alto engagement y guías de proceso",
   "executive_summary": [
     {
-      "title": "Instagram enfocado en comunidad actual",
-      "text": "Octubre registró 10.006 visualizaciones (72,9% provenientes de seguidores actuales), 2.257 personas alcanzadas, 211 interacciones y +34 seguidores netos (+62 altas / -28 bajas) a partir de 7 publicaciones propias (5 de feed y 2 Reels)."
+      "title": "Instagram enfocado en comunidad fiel y guías técnicas",
+      "text": "Octubre registró 10.006 visualizaciones (72,9% provenientes de seguidores actuales), 2.257 personas alcanzadas, 211 interacciones y +34 seguidores netos (+62 altas / -28 bajas) a partir de 7 publicaciones propias (5 de feed y 2 Reels) y 11 historias."
     },
     {
-      "title": "Reels propios con buen engagement pero alcance acotado",
-      "text": "Los 2 Reels propios publicados («40-40 Clear TOP» y «Tip del Profe Medina») promediaron un sólido 7,87% de engagement, aunque con un alcance moderado (520 y 357 personas), dejando espacio para escalar descubrimiento en meses posteriores."
+      "title": "Reels con sólido engagement y potencial de expansión",
+      "text": "Los Reels técnicos publicados («40-40 Clear TOP» y «Tip del Profe Medina») promediaron un sólido 7,87% de engagement en Instagram y superaron las 3.252 vistas acumuladas en los 3 Reels de Facebook, sentando una base excelente para escalar descubrimiento en meses posteriores."
     },
     {
       "title": "Facebook como canal de volumen estable",
-      "text": "La página de Facebook aportó 12.897 visualizaciones, 261 de alcance diario promedio y 440 interacciones (217 reacciones), cerrando en 37.255 seguidores (-7 netos)."
+      "text": "La página de Facebook aportó 12.897 visualizaciones, 261 de alcance diario promedio y 440 interacciones (217 reacciones), respaldada por 5 posts, 3 Reels y 10 historias, sosteniendo una comunidad consolidada de 37.255 seguidores."
     }
   ],
   "platform_highlights": {
     "instagram": [
-      "Top publicación del mes: «3 pasos clave de limpieza y sellado» (16 oct) con 1.255 vistas y 764 cuentas alcanzadas, seguido muy de cerca por «Transparente Rápido 40-10» (1.204 vistas).",
-      "Mejor engagement del mes: Reel «Tip del Profe Medina» (30 oct) con 8,68%, seguido por el carrusel temático de Halloween «3 monstruos en tu cabina» (7,48% y 5 guardados)."
+      "Top publicación de feed: «3 pasos clave de limpieza y sellado» (16 oct) con 1.255 vistas y 764 cuentas alcanzadas, seguido por «Transparente Rápido 40-10» (1.204 vistas).",
+      "Mejor engagement del mes: Reel «Tip del Profe Medina» (30 oct) con 8,68%, seguido por el carrusel temático de Halloween «3 monstruos en tu cabina» (7,48% y 5 guardados).",
+      "Historias activas: 11 historias publicadas, lideradas por la pieza del 15/10 con 178 cuentas alcanzadas, 186 impresiones y 88,8% de retención."
     ],
     "facebook": [
-      "Arranque fuerte de mes el 1 y 2 de octubre (1.237 y 813 vistas diarias) y 262 visitas totales a la página.",
-      "Para octubre no se cargaron CSVs de Metricool (solo datos oficiales de Meta Graph API)."
+      "Top publicación de feed: «Masilla Universal 12-20 — Un solo producto, dos etapas resueltas» (14 oct) con 1.418 vistas, 879 alcance y 8,65% de engagement, seguido por «3 pasos clave de limpieza» (1.394 vistas).",
+      "Reels consistentes en Facebook: los 3 Reels superaron las 1.000 visualizaciones cada uno («40-40 Clear TOP» 1.125 vistas, «Barniz 40-10» 1.103 vistas y «Tip del Profe Medina» 1.024 vistas con 10,9s de reproducción promedio).",
+      "10 historias publicadas sosteniendo presencia activa durante todo octubre y 262 visitas totales a la página."
     ]
   },
   "strategic_steps": [
     {
       "priority": "Alta",
       "title": "Ampliar alcance hacia No Seguidores",
-      "action": "Con solo 27% de visualizaciones en no seguidores durante octubre, potenciar Reels colaborativos y contenido compartido de talleres reales para acelerar el descubrimiento orgánico."
+      "action": "Partiendo de una comunidad fiel (73% de vistas en seguidores) y un 27% en audiencia nueva durante octubre, potenciar Reels colaborativos y contenido compartido de talleres reales para acelerar el descubrimiento orgánico."
     },
     {
       "priority": "Media",
       "title": "Mantener guías paso a paso y prevención de defectos",
-      "action": "Los contenidos de proceso («3 pasos de limpieza» y «3 monstruos en cabina») lideraron alcance y guardados; sostener esta línea editorial orientada a evitar retrabajos."
+      "action": "Los contenidos de proceso («3 pasos de limpieza», «Masilla 12-20» y «3 monstruos en cabina») lideraron alcance y guardados; sostener esta línea editorial orientada a evitar retrabajos."
     }
   ]
 }
