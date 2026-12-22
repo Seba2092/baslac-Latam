@@ -624,6 +624,45 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       font-weight: 600;
       text-transform: uppercase;
     }
+    .post-cta {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--brand-soft);
+      border: 1px solid #bae6fd;
+      color: var(--brand-dark);
+      font-size: 0.76rem;
+      font-weight: 700;
+      transition: background 0.15s, color 0.15s;
+    }
+    .post-card:hover .post-cta {
+      background: var(--brand);
+      border-color: var(--brand-dark);
+      color: #ffffff;
+    }
+    .link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: var(--brand-soft);
+      border: 1px solid #bae6fd;
+      color: var(--brand-dark) !important;
+      font-size: 0.73rem;
+      font-weight: 700;
+      white-space: nowrap;
+      text-decoration: none !important;
+    }
+    .link-chip:hover {
+      background: var(--brand);
+      color: #ffffff !important;
+    }
 
     /* Tables */
     .table-wrap {
@@ -945,7 +984,8 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         padding: 12px 0 !important;
         background: #ffffff !important;
       }
-      a { color: #0f172a !important; text-decoration: none !important; }
+      a { color: #00669e !important; text-decoration: none !important; }
+      .post-cta, .link-chip { color: #00669e !important; background: #e0f2fe !important; border-color: #bae6fd !important; }
     }
   </style>
 </head>
@@ -1518,6 +1558,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                 <div><strong>${fmtNum(p.reach)}</strong><span>Alcance</span></div>
                 <div><strong>${fmtPct(p.engagement_rate, 1)}</strong><span>Eng.</span></div>
               </div>
+              <div class="post-cta">Ver publicación en Instagram ↗</div>
             </div>
           </a>`;
       }).join('') : `<div class="empty-box" style="grid-column:1/-1;">No se encontraron publicaciones propias en ${fmtMonth(mKey)}.</div>`;
@@ -1538,6 +1579,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
               <th class="num">Comp.</th>
               <th class="num">Interacc.</th>
               <th class="num">Eng. %</th>
+              <th>Enlace</th>
             </tr>
           </thead>
           <tbody>
@@ -1559,6 +1601,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                 <td class="num">${fmtNum(p.shares)}</td>
                 <td class="num"><strong>${fmtNum(p.interactions)}</strong></td>
                 <td class="num" style="color:var(--brand-dark);font-weight:700;">${fmtPct(p.engagement_rate)}</td>
+                <td>${p.permalink ? `<a href="${esc(p.permalink)}" target="_blank" rel="noopener" class="link-chip">Ver ↗</a>` : '—'}</td>
               </tr>`).join('')}
           </tbody>
         </table>` : `<div class="empty-box">Sin publicaciones propias registradas en este mes.</div>`;
@@ -1730,6 +1773,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
               <th class="num">Clics</th>
               <th class="num">Interacc.</th>
               <th class="num">Eng. %</th>
+              <th>Enlace</th>
             </tr>
           </thead>
           <tbody>
@@ -1751,6 +1795,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
                 <td class="num">${fmtNum(p.clicks)}</td>
                 <td class="num"><strong>${fmtNum(p.interactions)}</strong></td>
                 <td class="num" style="color:var(--brand-dark);font-weight:700;">${fmtPct(p.engagement_rate)}</td>
+                <td>${p.permalink ? `<a href="${esc(p.permalink)}" target="_blank" rel="noopener" class="link-chip">Ver ↗</a>` : '—'}</td>
               </tr>`).join('')}
           </tbody>
         </table>` : `<div class="empty-box">Sin CSV de publicaciones de Facebook cargado para ${fmtMonth(mKey)}. Dejá el export de Metricool en <code>imports/${mKey}/</code> para ver el ranking de posts.</div>`;
