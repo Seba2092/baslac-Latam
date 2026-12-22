@@ -158,9 +158,19 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     }
     .header-right {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .agency-corner-logo {
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 6px;
+    }
+    .agency-corner-logo img {
+      height: 19px;
+      width: auto;
+      display: block;
     }
     .status-pills {
       display: flex;
@@ -1032,6 +1042,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
         </div>
       </div>
       <div class="header-right">
+        <div class="agency-corner-logo" title="Freehub">
+          <img src="assets/freehub-logo-color.png" alt="Freehub" />
+        </div>
         <div class="status-pills" id="statusPills"></div>
       </div>
     </div>
